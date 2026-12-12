@@ -181,6 +181,19 @@
   .artikel-zeile { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
   .artikel-zeile .hinweis { flex: 1; margin: 0; }
   .artikel-zeile .link-knopf { min-height: 32px; }
+  .artikel-eintrag { display: flex; align-items: stretch; border-bottom: 1px solid var(--hell); }
+  .artikel-eintrag .artikel { flex: 1; border-bottom: 0; }
+  .artikel-dl {
+    display: flex; align-items: center; justify-content: center; min-width: 52px; padding: 0 10px;
+    color: var(--blau); text-decoration: none; font-size: 13px; font-weight: 600; border-left: 1px solid var(--hell);
+    flex-direction: column; gap: 2px; line-height: 1.1;
+  }
+  .artikel-dl:hover, .artikel-dl:focus-visible { background: var(--hell); outline: none; }
+  .artikel-dl svg { width: 20px; height: 20px; }
+  .cors-hilfe { margin-top: 12px; padding: 14px; border-radius: 10px; background: var(--hell); border: 1px solid var(--rand); }
+  .cors-hilfe p { margin: 0 0 8px; font-size: 14px; }
+  .cors-hilfe ol { margin: 8px 0 0; padding-left: 20px; font-size: 13px; color: var(--grau); }
+  .cors-hilfe .reihe .knopf, .cors-hilfe .reihe button { flex: 1; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -225,6 +238,20 @@
     </div>
 
     <div id="meldung" class="meldung" role="status" hidden></div>
+
+    <div id="cors-hilfe" class="cors-hilfe" hidden>
+      <p><strong>So geht's trotzdem:</strong> PDF aufs Handy laden und dann hier auswählen.</p>
+      <div class="reihe">
+        <a id="cors-download" class="knopf primaer" href="#" target="_blank" rel="noopener" download>1. PDF herunterladen</a>
+        <button type="button" class="sekundaer" id="cors-datei">2. Gespeicherte PDF auswählen</button>
+      </div>
+      <ol>
+        <li><b>Android:</b> Das PDF wird heruntergeladen bzw. geöffnet (dann ⋮ → Herunterladen). Ist die App installiert,
+          kannst du das PDF auch direkt mit „Teilen → Tedu-Teaser“ hierher schicken.</li>
+        <li><b>iPhone:</b> Das PDF öffnet sich in Safari → Teilen → „In Dateien sichern“.</li>
+        <li>Dann „Gespeicherte PDF auswählen“ (Ordner „Downloads“ bzw. „Dateien“). Der Link wird automatisch zugeordnet.</li>
+      </ol>
+    </div>
   </section>
 
   <!-- 2. Inhalt -->
@@ -457,7 +484,37 @@ function istPdf(bytes) {
   return false;
 }
 
+/* Wenn das direkte Laden scheitert: Link merken, damit er der später ausgewählten Datei zugeordnet wird. */
+/* Gespeichert, damit es auch klappt, wenn das PDF über das Android-Teilen-Menü zurückkommt (neuer Seitenaufruf). */
+let ausstehenderLink = Einstellungen.lesen('offenerlink');
+
+function merkeLink(link) {
+  ausstehenderLink = link || '';
+  Einstellungen.schreiben('offenerlink', ausstehenderLink);
+}
+
+function zeigeCorsHilfe(link) {
+  merkeLink(link);
+  $('cors-hilfe').hidden = !link;
+  if (link) $('cors-download').href = link;
+}
+
+function dateiBasis(name) {
+  return String(name || '').toLowerCase()
+    .replace(/\.pdf$/, '')
+    .replace(/\s*\(\d+\)$/, '')   // "datei (1).pdf"
+    .replace(/[-_ ]\d$/, '')        // "datei-1.pdf"
+    .trim();
+}
+
+/** Gehört die ausgewählte Datei zum zuletzt gescheiterten Link? */
+function linkFuerDatei(datei) {
+  if (!ausstehenderLink || !datei) return '';
+  return dateiBasis(datei.name) === dateiBasis(dateinameAusLink(ausstehenderLink)) ? ausstehenderLink : '';
+}
+
 async function ladeVonLink(link) {
+  zeigeCorsHilfe('');
   const url = abrufUrl(link);
   const proxyAktiv = url !== link;
   laufenderAbruf = new AbortController();
@@ -474,7 +531,8 @@ async function ladeVonLink(link) {
     if (e.name === 'AbortError') { zeigeMeldung('Laden abgebrochen.', 'ok'); return; }
     zeigeMeldung(proxyAktiv
       ? 'Das PDF konnte auch über den Proxy nicht geladen werden. Prüfe den Proxy in den Einstellungen oder wähle die PDF-Datei direkt aus.'
-      : 'Der Server erlaubt das direkte Laden nicht (CORS) oder ist nicht erreichbar. Lade das PDF herunter und wähle es über „PDF-Datei auswählen“ aus – oder trage einen Proxy in den Einstellungen ein.');
+      : 'tec-edu.net erlaubt das direkte Laden in der App nicht (CORS) – oder der Server ist nicht erreichbar.'.replace('tec-edu.net', dateiHost(link)));
+    zeigeCorsHilfe(link);
     return;
   }
 
@@ -514,6 +572,10 @@ async function ladeVonLink(link) {
   }
   laufenderAbruf = null;
   await oeffnePdf(bytes, { quelleUrl: link, dateiname: dateinameAusLink(link) });
+}
+
+function dateiHost(link) {
+  try { return new URL(link).hostname.replace(/^www\./, ''); } catch (e) { return 'Der Server'; }
 }
 
 function dateinameAusLink(link) {
@@ -1369,12 +1431,18 @@ el.form.addEventListener('submit', (ev) => {
   ladeVonLink(link);
 });
 
+$('cors-datei').addEventListener('click', () => el.datei.click());
+
 el.abbrechen.addEventListener('click', () => { if (laufenderAbruf) laufenderAbruf.abort(); });
 
 el.datei.addEventListener('change', () => {
   const f = el.datei.files && el.datei.files[0];
   el.datei.value = '';
-  ladeVonDatei(f);
+  if (!f) return;
+  const link = linkFuerDatei(f);
+  zeigeCorsHilfe('');
+  if (link) el.link.value = link;
+  ladeVonDatei(f, link);
 });
 el.dateiKnopf.addEventListener('keydown', (ev) => {
   if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); el.datei.click(); }
@@ -1438,8 +1506,10 @@ async function holeGeteiltes() {
     const link = normalisiereLink(
       info.url || ((`${info.text || ''} ${info.title || ''}`).match(/https?:\/\/\S+/) || [])[0] || '');
     if (pdfBlob) {
-      if (link) el.link.value = link;
-      await ladeVonDatei(new File([pdfBlob], name, { type: 'application/pdf' }), link || '');
+      const datei = new File([pdfBlob], name, { type: 'application/pdf' });
+      const zugeordnet = link || linkFuerDatei(datei);
+      if (zugeordnet) { el.link.value = zugeordnet; merkeLink(''); }
+      await ladeVonDatei(datei, zugeordnet || '');
     } else if (link) {
       el.link.value = link;
       await ladeVonLink(link);
@@ -1550,7 +1620,21 @@ function zeigeArtikel() {
         ladeVonLink(x.pdf);
         el.fortschritt.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
-      artikelEl.liste.append(k);
+      // Download-Link: Navigation/Download ist nicht von CORS betroffen
+      const dl = document.createElement('a');
+      dl.className = 'artikel-dl';
+      dl.href = x.pdf;
+      dl.target = '_blank';
+      dl.rel = 'noopener';
+      dl.download = '';
+      dl.title = 'PDF herunterladen';
+      dl.setAttribute('aria-label', 'PDF herunterladen: ' + x.titel);
+      dl.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>PDF';
+      dl.addEventListener('click', () => merkeLink(x.pdf));
+      const zeile = document.createElement('div');
+      zeile.className = 'artikel-eintrag';
+      zeile.append(k, dl);
+      artikelEl.liste.append(zeile);
       treffer++;
     }
   }
