@@ -1,5 +1,5 @@
 {
- "aktualisiert": "2026-12-12T12:46:27.739Z",
+ "aktualisiert": "2026-12-12T12:47:58.185Z",
  "quelle": "https://tec-edu.net/tedu/",
  "ausgaben": [
   {
@@ -153,7 +153,14 @@
    "slug": "ausgabe-9-1-2025",
    "url": "https://tec-edu.net/tedu/ausgabe-9-1-2025/",
    "titel": "Ausgabe 9 (1/2025)",
-   "artikel": []
+   "artikel": [
+    {
+     "titel": "Gesamtes Heft (alle Beiträge in einem PDF)",
+     "autoren": "",
+     "jahr": "",
+     "pdf": "https://tec-edu.net/site/assets/files/1228/tedu_25_1.pdf"
+    }
+   ]
   },
   {
    "slug": "ausgabe-8-2-2024",
@@ -412,7 +419,7 @@
    "titel": "Ausgabe 3 (1/2022)",
    "artikel": [
     {
-     "titel": "Serious Games im Technikunterricht - lernwirksam oder nur Spielerei? technik-education (tedu). Fachzeitschrift für Unterrichtspraxis und Unterrichtsforschung im allgemeinbildenden Technikunterricht, 2(1), 3-10",
+     "titel": "Serious Games im Technikunterricht - lernwirksam oder nur Spielerei?",
      "autoren": "Perlwitz, P., Stemmann, J. & Chaari, A.",
      "jahr": "2022",
      "pdf": "https://tec-edu.net/site/assets/files/1116/tedu_1_2022_perlwitzp_etal.pdf"
