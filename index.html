@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14213d">
+<title>Tedu-Teaser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blau: #14213d;
+    --akzent: #ff6b4a;
+    --hell: #f4f1ea;
+    --text: #1d2433;
+    --grau: #6b7280;
+    --rand: #d9d4c7;
+    --fehler: #b42318;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--hell);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  header {
+    background: var(--blau);
+    color: #fff;
+    padding: calc(16px + env(safe-area-inset-top)) 20px 18px;
+  }
+  header h1 {
+    font-family: Archivo, Inter, sans-serif;
+    font-weight: 800;
+    font-size: 26px;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  header h1 span { color: var(--akzent); }
+  header p { margin: 4px 0 0; opacity: .8; font-size: 14px; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; }
+  section.karte {
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(20,33,61,.08);
+  }
+  h2 {
+    font-family: Archivo, Inter, sans-serif;
+    font-size: 18px;
+    margin: 0 0 12px;
+    color: var(--blau);
+  }
+  label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  input[type="url"], input[type="text"] {
+    width: 100%;
+    font: inherit;
+    font-size: 16px; /* verhindert Zoom auf iOS */
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--rand);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--text);
+  }
+  input:focus { outline: 2px solid var(--akzent); outline-offset: 1px; border-color: transparent; }
+  .reihe { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  button, .knopf {
+    font: inherit;
+    font-weight: 600;
+    font-size: 16px;
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .primaer { background: var(--akzent); color: #fff; flex: 1; }
+  .sekundaer { background: var(--hell); color: var(--blau); border: 1px solid var(--rand); }
+  button:disabled { opacity: .5; cursor: default; }
+  .oder { text-align: center; color: var(--grau); font-size: 14px; margin: 14px 0 10px; }
+  input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .datei-knopf { width: 100%; }
+  details summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--blau);
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .hinweis { font-size: 13px; color: var(--grau); margin: 6px 0 0; }
+  #fortschritt { margin-top: 14px; }
+  .balken { height: 8px; background: var(--hell); border-radius: 4px; overflow: hidden; }
+  .balken > div { height: 100%; width: 0; background: var(--akzent); transition: width .15s; }
+  .balken.unbestimmt > div { width: 30%; animation: wandern 1.2s infinite ease-in-out; }
+  @keyframes wandern { 0% { margin-left: -30%; } 100% { margin-left: 100%; } }
+  #fortschritt-text { font-size: 14px; color: var(--grau); margin-top: 6px; }
+  .meldung { margin-top: 14px; padding: 12px 14px; border-radius: 10px; font-size: 14px; }
+  .meldung.fehler { background: #fef3f2; color: var(--fehler); border: 1px solid #fecdca; }
+  .meldung.ok { background: #ecfdf3; color: #067647; border: 1px solid #abefc6; }
+  #ergebnis dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 12px; font-size: 14px; }
+  #ergebnis dt { color: var(--grau); }
+  #ergebnis dd { margin: 0; word-break: break-word; }
+  #vorschau {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    box-shadow: 0 6px 20px rgba(20,33,61,.18);
+    background: #fff;
+  }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tedu<span>-</span>Teaser</h1>
+  <p>Vorschaubilder für Tedu-Artikel zum Teilen in WhatsApp</p>
+</header>
+
+<main>
+  <section class="karte" id="laden">
+    <h2>1. PDF laden</h2>
+    <form id="link-form" novalidate>
+      <label for="link">Link zum PDF</label>
+      <input type="url" id="link" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+             placeholder="https://tec-edu.net/…/artikel.pdf">
+      <div class="reihe">
+        <button type="submit" class="primaer" id="laden-knopf">PDF laden</button>
+        <button type="button" class="sekundaer" id="abbrechen-knopf" hidden>Abbrechen</button>
+      </div>
+    </form>
+
+    <div class="oder">oder</div>
+
+    <input type="file" id="datei" accept="application/pdf,.pdf">
+    <label for="datei" class="knopf sekundaer datei-knopf" role="button" tabindex="0" id="datei-knopf">PDF-Datei auswählen</label>
+
+    <div id="fortschritt" hidden>
+      <div class="balken" id="balken"><div></div></div>
+      <div id="fortschritt-text" aria-live="polite"></div>
+    </div>
+
+    <div id="meldung" class="meldung" role="status" hidden></div>
+  </section>
+
+  <section class="karte" id="ergebnis" hidden>
+    <h2>Geladenes PDF</h2>
+    <dl>
+      <dt>Quelle</dt><dd id="e-quelle"></dd>
+      <dt>Größe</dt><dd id="e-groesse"></dd>
+      <dt>Seiten</dt><dd id="e-seiten"></dd>
+    </dl>
+    <canvas id="vorschau" width="0" height="0" aria-label="Seite 1 des PDFs"></canvas>
+  </section>
+
+  <section class="karte">
+    <details id="einstellungen">
+      <summary>Einstellungen</summary>
+      <label for="proxy" style="margin-top:8px">Proxy-Präfix (optional)</label>
+      <input type="text" id="proxy" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+             placeholder="z. B. https://mein-proxy.example/?url=">
+      <p class="hinweis">Falls der Server das direkte Laden blockiert (CORS): Der Link wird URL-kodiert an
+        dieses Präfix angehängt. Wird nur auf diesem Gerät gespeichert.</p>
+    </details>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+'use strict';
+
+/* ---------- Einstellungen (nur localStorage, fehlertolerant) ---------- */
+const Einstellungen = {
+  lesen(schluessel, standard = '') {
+    try { return localStorage.getItem('tt_' + schluessel) ?? standard; } catch (e) { return standard; }
+  },
+  schreiben(schluessel, wert) {
+    try {
+      if (wert) localStorage.setItem('tt_' + schluessel, wert);
+      else localStorage.removeItem('tt_' + schluessel);
+    } catch (e) { /* z. B. privater Modus – ignorieren */ }
+  }
+};
+
+/* ---------- pdf.js ---------- */
+const PDFJS_VERSION = '3.11.174';
+if (window.pdfjsLib) {
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VERSION}/pdf.worker.min.js`;
+}
+
+/* ---------- Zustand (wird von späteren Schritten genutzt) ---------- */
+const zustand = {
+  pdf: null,        // PDFDocumentProxy
+  bytes: null,      // Uint8Array (Kopie der Rohdaten)
+  quelleUrl: '',    // Original-Link (ohne Proxy), leer bei Datei
+  dateiname: '',
+  groesse: 0
+};
+
+/* ---------- DOM ---------- */
+const $ = (id) => document.getElementById(id);
+const el = {
+  form: $('link-form'), link: $('link'), ladenKnopf: $('laden-knopf'), abbrechen: $('abbrechen-knopf'),
+  datei: $('datei'), dateiKnopf: $('datei-knopf'),
+  fortschritt: $('fortschritt'), balken: $('balken'), fortschrittText: $('fortschritt-text'),
+  meldung: $('meldung'), proxy: $('proxy'),
+  ergebnis: $('ergebnis'), eQuelle: $('e-quelle'), eGroesse: $('e-groesse'), eSeiten: $('e-seiten'),
+  vorschau: $('vorschau')
+};
+
+let laufenderAbruf = null; // AbortController
+
+const mb = (bytes) => bytes < 102400
+  ? Math.max(1, Math.round(bytes / 1024)).toLocaleString('de-DE') + ' KB'
+  : (bytes / 1048576).toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' MB';
+
+function zeigeMeldung(text, art = 'fehler') {
+  el.meldung.textContent = text;
+  el.meldung.className = 'meldung ' + art;
+  el.meldung.hidden = !text;
+}
+
+function setzeFortschritt(geladen, gesamt, prefix = 'Lade') {
+  el.fortschritt.hidden = false;
+  const bar = el.balken.firstElementChild;
+  if (gesamt > 0) {
+    el.balken.classList.remove('unbestimmt');
+    bar.style.width = Math.min(100, (geladen / gesamt) * 100).toFixed(1) + '%';
+    el.fortschrittText.textContent = `${prefix} … ${mb(geladen)} von ${mb(gesamt)}`;
+  } else {
+    el.balken.classList.add('unbestimmt');
+    bar.style.width = '';
+    el.fortschrittText.textContent = `${prefix} … ${mb(geladen)}`;
+  }
+}
+
+function setzeBeschaeftigt(an) {
+  el.ladenKnopf.disabled = an;
+  el.link.disabled = an;
+  el.abbrechen.hidden = !an;
+  el.dateiKnopf.style.pointerEvents = an ? 'none' : '';
+  el.dateiKnopf.style.opacity = an ? '.5' : '';
+}
+
+function versteckeFortschritt() { el.fortschritt.hidden = true; }
+
+/* ---------- Link prüfen ---------- */
+function normalisiereLink(roh) {
+  let s = (roh || '').trim();
+  if (!s) return null;
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(s)) s = 'https://' + s;
+  try {
+    const u = new URL(s);
+    if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
+    return u.href;
+  } catch (e) { return null; }
+}
+
+function abrufUrl(link) {
+  const proxy = Einstellungen.lesen('proxy').trim();
+  return proxy ? proxy + encodeURIComponent(link) : link;
+}
+
+function istPdf(bytes) {
+  // "%PDF" kann laut Spezifikation innerhalb der ersten 1024 Bytes stehen
+  const n = Math.min(bytes.length - 4, 1024);
+  for (let i = 0; i <= n; i++) {
+    if (bytes[i] === 0x25 && bytes[i + 1] === 0x50 && bytes[i + 2] === 0x44 && bytes[i + 3] === 0x46) return true;
+  }
+  return false;
+}
+
+/* ---------- Laden per fetch mit Fortschritt ---------- */
+async function ladeVonLink(link) {
+  const url = abrufUrl(link);
+  const proxyAktiv = url !== link;
+  laufenderAbruf = new AbortController();
+  setzeBeschaeftigt(true);
+  zeigeMeldung('');
+  el.ergebnis.hidden = true;
+  setzeFortschritt(0, 0, 'Verbinde');
+
+  let antwort;
+  try {
+    antwort = await fetch(url, { signal: laufenderAbruf.signal, redirect: 'follow' });
+  } catch (e) {
+    setzeBeschaeftigt(false); versteckeFortschritt(); laufenderAbruf = null;
+    if (e.name === 'AbortError') { zeigeMeldung('Laden abgebrochen.', 'ok'); return; }
+    zeigeMeldung(proxyAktiv
+      ? 'Das PDF konnte auch über den Proxy nicht geladen werden. Prüfe den Proxy in den Einstellungen oder wähle die PDF-Datei direkt aus.'
+      : 'Der Server erlaubt das direkte Laden nicht (CORS) oder ist nicht erreichbar. Lade das PDF herunter und wähle es über „PDF-Datei auswählen“ aus – oder trage einen Proxy in den Einstellungen ein.');
+    return;
+  }
+
+  if (!antwort.ok) {
+    setzeBeschaeftigt(false); versteckeFortschritt(); laufenderAbruf = null;
+    zeigeMeldung(`Der Server antwortet mit Fehler ${antwort.status}${antwort.statusText ? ' (' + antwort.statusText + ')' : ''}. Stimmt der Link?`);
+    return;
+  }
+
+  const gesamt = parseInt(antwort.headers.get('content-length') || '0', 10) || 0;
+  let bytes;
+  try {
+    if (antwort.body && antwort.body.getReader) {
+      const leser = antwort.body.getReader();
+      const teile = [];
+      let geladen = 0;
+      setzeFortschritt(0, gesamt);
+      for (;;) {
+        const { done, value } = await leser.read();
+        if (done) break;
+        teile.push(value);
+        geladen += value.length;
+        setzeFortschritt(geladen, gesamt);
+      }
+      bytes = new Uint8Array(geladen);
+      let pos = 0;
+      for (const t of teile) { bytes.set(t, pos); pos += t.length; }
+    } else {
+      bytes = new Uint8Array(await antwort.arrayBuffer());
+      setzeFortschritt(bytes.length, bytes.length);
+    }
+  } catch (e) {
+    setzeBeschaeftigt(false); versteckeFortschritt(); laufenderAbruf = null;
+    zeigeMeldung(e.name === 'AbortError' ? 'Laden abgebrochen.' : 'Die Verbindung wurde während des Ladens unterbrochen. Bitte erneut versuchen.',
+      e.name === 'AbortError' ? 'ok' : 'fehler');
+    return;
+  }
+  laufenderAbruf = null;
+
+  const dateiname = dateinameAusLink(link);
+  await oeffnePdf(bytes, { quelleUrl: link, dateiname });
+}
+
+function dateinameAusLink(link) {
+  try {
+    const teil = new URL(link).pathname.split('/').filter(Boolean).pop() || 'dokument.pdf';
+    return decodeURIComponent(teil);
+  } catch (e) { return 'dokument.pdf'; }
+}
+
+/* ---------- Laden per Datei-Auswahl ---------- */
+async function ladeVonDatei(datei) {
+  if (!datei) return;
+  zeigeMeldung('');
+  el.ergebnis.hidden = true;
+  setzeBeschaeftigt(true);
+  el.abbrechen.hidden = true;
+  setzeFortschritt(0, datei.size, 'Lese Datei');
+  let bytes;
+  try {
+    bytes = new Uint8Array(await datei.arrayBuffer());
+    setzeFortschritt(bytes.length, bytes.length, 'Lese Datei');
+  } catch (e) {
+    setzeBeschaeftigt(false); versteckeFortschritt();
+    zeigeMeldung('Die Datei konnte nicht gelesen werden.');
+    return;
+  }
+  await oeffnePdf(bytes, { quelleUrl: '', dateiname: datei.name || 'dokument.pdf' });
+}
+
+/* ---------- PDF mit pdf.js öffnen ---------- */
+async function oeffnePdf(bytes, { quelleUrl, dateiname }) {
+  try {
+    if (!window.pdfjsLib) {
+      throw Object.assign(new Error('pdf.js fehlt'), { benutzer: 'Die PDF-Bibliothek konnte nicht geladen werden. Bist du online? Bitte Seite neu laden.' });
+    }
+    if (!istPdf(bytes)) {
+      throw Object.assign(new Error('kein PDF'), { benutzer: 'Das ist keine PDF-Datei. Vielleicht führt der Link auf eine Webseite statt direkt auf das PDF?' });
+    }
+    el.fortschrittText.textContent = 'Öffne PDF …';
+    if (zustand.pdf) { try { await zustand.pdf.destroy(); } catch (e) {} }
+    // pdf.js übernimmt den Puffer – daher eine Kopie für spätere Schritte behalten
+    const kopie = bytes.slice();
+    const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+
+    Object.assign(zustand, { pdf, bytes: kopie, quelleUrl, dateiname, groesse: kopie.length });
+
+    el.eQuelle.textContent = quelleUrl || dateiname;
+    el.eGroesse.textContent = mb(kopie.length);
+    el.eSeiten.textContent = String(pdf.numPages);
+    el.ergebnis.hidden = false;
+    await zeichneSeite1(pdf);
+
+    versteckeFortschritt();
+    zeigeMeldung(`PDF geladen: ${pdf.numPages} ${pdf.numPages === 1 ? 'Seite' : 'Seiten'}, ${mb(kopie.length)}.`, 'ok');
+    document.dispatchEvent(new CustomEvent('pdf-geladen', { detail: zustand }));
+  } catch (e) {
+    versteckeFortschritt();
+    el.ergebnis.hidden = true;
+    let text = e.benutzer;
+    if (!text) {
+      text = e && e.name === 'PasswordException'
+        ? 'Das PDF ist passwortgeschützt und kann nicht geöffnet werden.'
+        : 'Das PDF konnte nicht geöffnet werden (beschädigt oder nicht unterstützt).';
+    }
+    zeigeMeldung(text);
+  } finally {
+    setzeBeschaeftigt(false);
+  }
+}
+
+async function zeichneSeite1(pdf) {
+  const seite = await pdf.getPage(1);
+  const basis = seite.getViewport({ scale: 1 });
+  const zielBreite = Math.min(540, el.vorschau.parentElement.clientWidth || 540);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const vp = seite.getViewport({ scale: (zielBreite / basis.width) * dpr });
+  el.vorschau.width = Math.round(vp.width);
+  el.vorschau.height = Math.round(vp.height);
+  el.vorschau.style.width = Math.round(vp.width / dpr) + 'px';
+  const ctx = el.vorschau.getContext('2d');
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, el.vorschau.width, el.vorschau.height);
+  await seite.render({ canvasContext: ctx, viewport: vp }).promise;
+}
+
+/* ---------- Ereignisse ---------- */
+el.form.addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const link = normalisiereLink(el.link.value);
+  if (!link) { zeigeMeldung('Bitte einen gültigen Link (https://…) einfügen.'); el.link.focus(); return; }
+  el.link.value = link;
+  ladeVonLink(link);
+});
+
+el.abbrechen.addEventListener('click', () => { if (laufenderAbruf) laufenderAbruf.abort(); });
+
+el.datei.addEventListener('change', () => {
+  const f = el.datei.files && el.datei.files[0];
+  el.datei.value = ''; // gleiche Datei erneut wählbar
+  ladeVonDatei(f);
+});
+el.dateiKnopf.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); el.datei.click(); }
+});
+
+el.proxy.value = Einstellungen.lesen('proxy');
+el.proxy.addEventListener('change', () => {
+  el.proxy.value = el.proxy.value.trim();
+  Einstellungen.schreiben('proxy', el.proxy.value);
+});
+
+/* ---------- Aufruf per ?url=… ---------- */
+(function autoStart() {
+  let param = null;
+  try { param = new URLSearchParams(location.search).get('url'); } catch (e) {}
+  const link = normalisiereLink(param);
+  if (link) {
+    el.link.value = link;
+    ladeVonLink(link);
+  }
+})();
+</script>
+</body>
+</html>
