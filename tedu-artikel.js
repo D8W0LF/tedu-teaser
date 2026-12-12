@@ -74,11 +74,11 @@
     const t = text.replace(/\s+/g, ' ').trim();
     const m = /^(.*?)\s*\((\d{4}[a-z]?|o\.\s?J\.)\)\s*[.:,]?\s*(.+)$/.exec(t);
     if (!m) return { titel: t, autoren: '', jahr: '' };
-    let titel = m[3]
-      .replace(/^[„“"»]+|[“”"«]+$/g, '')
-      .split(/\.\s+(?=(?:technik[- ]education|tedu\b|in:\s|In\s))/i)[0]
-      .replace(/\s*[.]$/, '')
-      .trim();
+    let titel = m[3].replace(/^[„“"»]+|[“”"«]+$/g, '');
+    // Quellenangabe abschneiden ("… . technik-education (tedu) …"); ? und ! am Titelende bleiben stehen
+    const quelle = /([.?!])\s+(?:technik[- ]education|tedu\b|in:\s|In\s)/i.exec(titel);
+    if (quelle) titel = titel.slice(0, quelle.index + (quelle[1] === '.' ? 0 : 1));
+    titel = titel.replace(/\s*[.]$/, '').trim();
     return { titel, autoren: m[1].replace(/[,;\s]+$/, ''), jahr: m[2] };
   }
 
@@ -86,16 +86,19 @@
   function parseAusgabe(html, basis) {
     const artikel = [];
     const gesehen = new Set();
+    let heft = '';
     for (const l of links(html, basis)) {
       if (!/\.pdf(?:[?#].*)?$/i.test(l.url)) continue;
       const datei = l.url.split(/[?#]/)[0].split('/').pop().toLowerCase();
-      if (/^tedu_\d+_\d+\.pdf$/.test(datei)) continue;            // ganzes Heft
+      if (/^tedu_\d+_\d+(?:-\d+)?\.pdf$/.test(datei)) { heft = heft || l.url; continue; } // ganzes Heft
       if (/hinweis|manuskript/.test(datei)) continue;              // Autorenhinweise
       if (!l.text || /^(download|pdf|hier)$/i.test(l.text) || l.text.length < 15) continue;
       if (gesehen.has(l.url)) continue;
       gesehen.add(l.url);
       artikel.push(Object.assign(zerlegeZitat(l.text), { pdf: l.url }));
     }
+    // Manche Ausgaben haben keine Einzelbeiträge, nur das Gesamtheft
+    if (!artikel.length && heft) artikel.push({ titel: 'Gesamtes Heft (alle Beiträge in einem PDF)', autoren: '', jahr: '', pdf: heft });
     return artikel;
   }
 
