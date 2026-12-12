@@ -156,6 +156,31 @@
   }
   .kachel-auswahl { display: flex; gap: 12px; font-size: 14px; margin-top: 10px; }
   .link-knopf { background: none; border: 0; color: var(--blau); text-decoration: underline; padding: 0; min-height: 44px; font-weight: 400; font-size: 14px; }
+  input[type="search"] {
+    width: 100%; font: inherit; font-size: 16px; min-height: 44px; padding: 10px 12px;
+    border: 1px solid var(--rand); border-radius: 10px; background: #fff; color: var(--text);
+  }
+  input[type="search"]:focus { outline: 2px solid var(--akzent); outline-offset: 1px; border-color: transparent; }
+  .artikel-liste {
+    margin-top: 8px; max-height: 340px; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--rand); border-radius: 10px;
+  }
+  .artikel-liste:empty { display: none; }
+  .artikel-gruppe {
+    position: sticky; top: 0; background: var(--blau); color: #fff;
+    font-size: 13px; font-weight: 600; padding: 6px 12px; letter-spacing: .02em;
+  }
+  .artikel {
+    display: block; width: 100%; text-align: left; background: #fff; border: 0; border-radius: 0;
+    border-bottom: 1px solid var(--hell); padding: 10px 12px; min-height: 44px; cursor: pointer;
+    font-weight: 400; font-size: 15px; line-height: 1.35; color: var(--text);
+  }
+  .artikel:hover, .artikel:focus-visible { background: var(--hell); outline: none; }
+  .artikel strong { display: block; font-weight: 600; color: var(--blau); }
+  .artikel small { display: block; color: var(--grau); font-size: 13px; margin-top: 2px; }
+  .artikel-zeile { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+  .artikel-zeile .hinweis { flex: 1; margin: 0; }
+  .artikel-zeile .link-knopf { min-height: 32px; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -169,6 +194,16 @@
   <!-- 1. PDF laden -->
   <section class="karte" id="laden">
     <h2>1. PDF laden</h2>
+    <div id="artikel-bereich">
+      <label for="artikel-suche">Artikel aus der Tedu wählen</label>
+      <input type="search" id="artikel-suche" autocomplete="off" placeholder="Titel, Autor oder Ausgabe suchen …" disabled>
+      <div id="artikel-liste" class="artikel-liste" aria-label="Artikel"></div>
+      <div class="artikel-zeile">
+        <p class="hinweis" id="artikel-status" aria-live="polite">Lade Artikelliste …</p>
+        <button type="button" class="link-knopf" id="artikel-neu">Neu laden</button>
+      </div>
+      <div class="oder">oder Link einfügen</div>
+    </div>
     <form id="link-form" novalidate>
       <label for="link">Link zum PDF</label>
       <input type="url" id="link" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
@@ -283,6 +318,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="./qrcode.js"></script>
+<script src="./tedu-artikel.js"></script>
 <script>
 'use strict';
 
@@ -1373,6 +1409,7 @@ el.proxy.value = Einstellungen.lesen('proxy');
 el.proxy.addEventListener('change', () => {
   el.proxy.value = el.proxy.value.trim();
   Einstellungen.schreiben('proxy', el.proxy.value);
+  ladeArtikelliste();
 });
 el.apiKey.value = Einstellungen.lesen('apikey');
 el.apiKey.addEventListener('change', () => {
@@ -1415,7 +1452,156 @@ async function holeGeteiltes() {
   }
 }
 
+
+/* =====================================================================
+   Artikel-Verzeichnis der Tedu
+   Bei jedem Laden: live von tec-edu.net (direkt bzw. über den Proxy). Klappt das nicht
+   (tec-edu.net erlaubt kein CORS), wird die täglich per GitHub Action erzeugte articles.json genutzt.
+   ===================================================================== */
+
+const ARTIKEL_JSON = [
+  'https://raw.githubusercontent.com/D8W0LF/tedu-teaser/main/articles.json', // immer der neueste Stand
+  './articles.json'
+];
+const artikelEl = {
+  suche: $('artikel-suche'), liste: $('artikel-liste'), status: $('artikel-status'), neu: $('artikel-neu')
+};
+let artikelDaten = null;   // { aktualisiert, ausgaben: [{ slug, titel, url, artikel: [{ titel, autoren, jahr, pdf }] }] }
+let artikelLauf = 0;
+
+async function holeText(url, ms = 12000) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), ms);
+  try {
+    const r = await fetch(abrufUrl(url), { signal: ctrl.signal, cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.text();
+  } finally { clearTimeout(t); }
+}
+
+async function ladeGespeicherteListe() {
+  let beste = null;
+  for (const url of ARTIKEL_JSON) {
+    try {
+      const r = await fetch(url, { cache: 'no-store' });
+      if (!r.ok) continue;
+      const d = await r.json();
+      if (!d || !Array.isArray(d.ausgaben) || !d.ausgaben.length) continue;
+      if (!beste || String(d.aktualisiert || '') > String(beste.aktualisiert || '')) beste = d;
+    } catch (e) { /* nächste Quelle */ }
+  }
+  return beste;
+}
+
+async function ladeLiveListe(bekannt) {
+  const T = window.TeduArtikel;
+  const ausgaben = T.parseUebersicht(await holeText(T.UEBERSICHT_URL), T.UEBERSICHT_URL);
+  if (!ausgaben.length) throw new Error('Keine Ausgaben gefunden');
+  const alt = new Map(((bekannt && bekannt.ausgaben) || []).map((a) => [a.slug, a]));
+  // Bekannte ältere Ausgaben übernehmen; neue Ausgaben und die neueste immer frisch abrufen
+  await Promise.all(ausgaben.map(async (a, i) => {
+    const vorhanden = alt.get(a.slug);
+    if (i > 0 && vorhanden && vorhanden.artikel && vorhanden.artikel.length) { a.artikel = vorhanden.artikel; return; }
+    try { a.artikel = T.parseAusgabe(await holeText(a.url), a.url); }
+    catch (e) { a.artikel = vorhanden ? vorhanden.artikel || [] : []; }
+  }));
+  return { aktualisiert: new Date().toISOString(), live: true, ausgaben };
+}
+
+function datumText(iso) {
+  try { return new Date(iso).toLocaleDateString('de-DE', { day: 'numeric', month: 'numeric', year: 'numeric' }); }
+  catch (e) { return ''; }
+}
+
+function anzahlText(d) {
+  const n = d.ausgaben.reduce((s, a) => s + (a.artikel ? a.artikel.length : 0), 0);
+  return `${n} Artikel in ${d.ausgaben.length} Ausgaben`;
+}
+
+function normal(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+
+function zeigeArtikel() {
+  artikelEl.liste.replaceChildren();
+  if (!artikelDaten) return;
+  const begriffe = normal(artikelEl.suche.value).split(/\s+/).filter(Boolean);
+  let treffer = 0;
+  for (const a of artikelDaten.ausgaben) {
+    const passend = (a.artikel || []).filter((x) => {
+      if (!begriffe.length) return true;
+      const heu = normal(`${x.titel} ${x.autoren} ${x.jahr} ${a.titel}`);
+      return begriffe.every((b) => heu.includes(b));
+    });
+    if (!passend.length) continue;
+    const kopf = document.createElement('div');
+    kopf.className = 'artikel-gruppe';
+    kopf.textContent = a.titel;
+    artikelEl.liste.append(kopf);
+    for (const x of passend) {
+      const k = document.createElement('button');
+      k.type = 'button';
+      k.className = 'artikel';
+      const t = document.createElement('strong');
+      t.textContent = x.titel;
+      const u = document.createElement('small');
+      u.textContent = [x.autoren, x.jahr].filter(Boolean).join(' · ');
+      k.append(t, u);
+      k.addEventListener('click', () => {
+        el.link.value = x.pdf;
+        ladeVonLink(x.pdf);
+        el.fortschritt.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      artikelEl.liste.append(k);
+      treffer++;
+    }
+  }
+  if (!treffer && begriffe.length) {
+    const leer = document.createElement('div');
+    leer.className = 'artikel';
+    leer.textContent = 'Kein Artikel gefunden.';
+    artikelEl.liste.append(leer);
+  }
+}
+
+async function ladeArtikelliste() {
+  if (!window.TeduArtikel) { $('artikel-bereich').hidden = true; return; }
+  const lauf = ++artikelLauf;
+  artikelEl.neu.disabled = true;
+  artikelEl.status.textContent = 'Lade Artikelliste …';
+  const gespeichert = await ladeGespeicherteListe();
+  if (lauf !== artikelLauf) return;
+  if (gespeichert) {
+    artikelDaten = gespeichert;
+    artikelEl.suche.disabled = false;
+    zeigeArtikel();
+    artikelEl.status.textContent = `Gespeicherte Liste vom ${datumText(gespeichert.aktualisiert)} · suche nach neuen Artikeln …`;
+  }
+  try {
+    const live = await ladeLiveListe(gespeichert);
+    if (lauf !== artikelLauf) return;
+    artikelDaten = live;
+    artikelEl.suche.disabled = false;
+    zeigeArtikel();
+    artikelEl.status.textContent = `Aktuell von tec-edu.net · ${anzahlText(live)}`;
+  } catch (e) {
+    if (lauf !== artikelLauf) return;
+    const proxy = !!Einstellungen.lesen('proxy');
+    if (gespeichert) {
+      artikelEl.status.textContent = `Liste vom ${datumText(gespeichert.aktualisiert)} · ${anzahlText(gespeichert)}. ` +
+        (proxy ? 'Live-Abruf über den Proxy hat nicht geklappt.'
+               : 'Live-Abruf blockiert tec-edu.net (CORS) – für neue Artikel sofort beim Laden einen Proxy eintragen; sonst wird die Liste täglich aktualisiert.');
+    } else {
+      artikelEl.status.textContent = 'Artikelliste gerade nicht verfügbar – bitte den Link unten einfügen.';
+    }
+  } finally {
+    if (lauf === artikelLauf) artikelEl.neu.disabled = false;
+  }
+}
+
+artikelEl.suche.addEventListener('input', zeigeArtikel);
+artikelEl.neu.addEventListener('click', ladeArtikelliste);
+
 (async function start() {
+  ladeArtikelliste();
   let params;
   try { params = new URLSearchParams(location.search); } catch (e) { params = new URLSearchParams(); }
   if (params.get('shared') === '1') {
