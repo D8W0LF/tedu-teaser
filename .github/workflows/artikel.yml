@@ -1,0 +1,51 @@
+name: Artikelliste aktualisieren
+
+on:
+  schedule:
+    - cron: '17 5 * * *'   # täglich ca. 6–7 Uhr deutscher Zeit
+  workflow_dispatch:
+  push:
+    branches: [main, claude/project-thread-6eb1s5]
+    paths:
+      - 'scripts/artikel-sammeln.js'
+      - 'tedu-artikel.js'
+      - '.github/workflows/artikel.yml'
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: artikelliste
+  cancel-in-progress: false
+
+jobs:
+  sammeln:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Artikel von tec-edu.net/tedu einlesen
+        run: node scripts/artikel-sammeln.js
+      - name: Änderungen committen
+        id: commit
+        run: |
+          if git diff --quiet -- articles.json; then
+            echo "geaendert=nein" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add articles.json
+          git commit -m "Artikelliste aktualisiert"
+          git push
+          echo "geaendert=ja" >> "$GITHUB_OUTPUT"
+      # Pushes mit dem GITHUB_TOKEN starten keinen Pages-Build von selbst – daher anstoßen.
+      - name: GitHub Pages neu bauen
+        if: steps.commit.outputs.geaendert == 'ja'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"

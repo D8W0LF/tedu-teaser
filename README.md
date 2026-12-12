@@ -14,6 +14,16 @@ Reines HTML/CSS/JS ohne Build-Schritt.
 Optional in den Einstellungen: eigener Claude-API-Schlüssel (KI-Zusammenfassung + Zitat-Karte) und ein Proxy-Präfix,
 falls der Server das direkte Laden per CORS blockiert.
 
+## Artikelliste
+
+Oben in der App kann man einen Artikel direkt aus der Tedu wählen. Die Liste kommt von https://tec-edu.net/tedu/
+(Übersicht → Ausgabe-Seiten → PDF-Links, Parser in `tedu-artikel.js`):
+
+- Bei jedem Laden versucht die App, die Seite live abzurufen (direkt bzw. über den Proxy aus den Einstellungen).
+  tec-edu.net erlaubt das direkte Abrufen aus dem Browser vermutlich nicht (CORS) – dann ohne Proxy kein Live-Abruf.
+- Fallback: `articles.json`, die die GitHub Action `Artikelliste aktualisieren` täglich (und manuell unter
+  Actions → „Run workflow“) erzeugt und committet. Die App liest sie direkt von raw.githubusercontent.com.
+
 ## Hosting (GitHub Pages)
 
 Settings → Pages → „Deploy from a branch“ → `main` / `/ (root)`. Die App braucht HTTPS (Web Share API, Service Worker);
