@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14213d">
 <title>Tedu-Teaser</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tedu-Teaser">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -41,7 +46,7 @@
   }
   header h1 span { color: var(--akzent); }
   header p { margin: 4px 0 0; opacity: .8; font-size: 14px; }
-  main { max-width: 640px; margin: 0 auto; padding: 16px; }
+  main { max-width: 680px; margin: 0 auto; padding: 16px; }
   section.karte {
     background: #fff;
     border-radius: 14px;
@@ -56,7 +61,8 @@
     color: var(--blau);
   }
   label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
-  input[type="url"], input[type="text"] {
+  .feld { margin-bottom: 12px; }
+  input[type="url"], input[type="text"], input[type="password"], textarea {
     width: 100%;
     font: inherit;
     font-size: 16px; /* verhindert Zoom auf iOS */
@@ -67,7 +73,8 @@
     background: #fff;
     color: var(--text);
   }
-  input:focus { outline: 2px solid var(--akzent); outline-offset: 1px; border-color: transparent; }
+  textarea { resize: vertical; line-height: 1.4; }
+  input:focus, textarea:focus { outline: 2px solid var(--akzent); outline-offset: 1px; border-color: transparent; }
   .reihe { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
   button, .knopf {
     font: inherit;
@@ -82,9 +89,11 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
+    text-decoration: none;
   }
   .primaer { background: var(--akzent); color: #fff; flex: 1; }
   .sekundaer { background: var(--hell); color: var(--blau); border: 1px solid var(--rand); }
+  .reihe .sekundaer { flex: 1; }
   button:disabled { opacity: .5; cursor: default; }
   .oder { text-align: center; color: var(--grau); font-size: 14px; margin: 14px 0 10px; }
   input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
@@ -98,26 +107,46 @@
     align-items: center;
   }
   .hinweis { font-size: 13px; color: var(--grau); margin: 6px 0 0; }
-  #fortschritt { margin-top: 14px; }
+  .fortschritt { margin-top: 14px; }
   .balken { height: 8px; background: var(--hell); border-radius: 4px; overflow: hidden; }
   .balken > div { height: 100%; width: 0; background: var(--akzent); transition: width .15s; }
   .balken.unbestimmt > div { width: 30%; animation: wandern 1.2s infinite ease-in-out; }
   @keyframes wandern { 0% { margin-left: -30%; } 100% { margin-left: 100%; } }
-  #fortschritt-text { font-size: 14px; color: var(--grau); margin-top: 6px; }
+  .fortschritt-text { font-size: 14px; color: var(--grau); margin-top: 6px; }
   .meldung { margin-top: 14px; padding: 12px 14px; border-radius: 10px; font-size: 14px; }
   .meldung.fehler { background: #fef3f2; color: var(--fehler); border: 1px solid #fecdca; }
   .meldung.ok { background: #ecfdf3; color: #067647; border: 1px solid #abefc6; }
-  #ergebnis dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 12px; font-size: 14px; }
-  #ergebnis dt { color: var(--grau); }
-  #ergebnis dd { margin: 0; word-break: break-word; }
-  #vorschau {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    margin: 0 auto;
-    box-shadow: 0 6px 20px rgba(20,33,61,.18);
-    background: #fff;
+  .meldung.info { background: var(--hell); color: var(--blau); border: 1px solid var(--rand); }
+  .info-zeile { font-size: 14px; color: var(--grau); margin: -4px 0 14px; word-break: break-word; }
+  .karten-raster {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
   }
+  .kachel {
+    position: relative;
+    display: block;
+    margin: 0;
+    font-weight: 400;
+    cursor: pointer;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 3px solid transparent;
+    background: var(--hell);
+  }
+  .kachel.gewaehlt { border-color: var(--akzent); }
+  .kachel img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .kachel input {
+    position: absolute; top: 6px; left: 6px;
+    width: 26px; height: 26px; margin: 0;
+    accent-color: var(--akzent);
+  }
+  .kachel span {
+    display: block; font-size: 13px; padding: 6px 8px; color: var(--blau); font-weight: 600;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .kachel-auswahl { display: flex; gap: 12px; font-size: 14px; margin-top: 10px; }
+  .link-knopf { background: none; border: 0; color: var(--blau); text-decoration: underline; padding: 0; min-height: 44px; font-weight: 400; font-size: 14px; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -128,6 +157,7 @@
 </header>
 
 <main>
+  <!-- 1. PDF laden -->
   <section class="karte" id="laden">
     <h2>1. PDF laden</h2>
     <form id="link-form" novalidate>
@@ -145,32 +175,92 @@
     <input type="file" id="datei" accept="application/pdf,.pdf">
     <label for="datei" class="knopf sekundaer datei-knopf" role="button" tabindex="0" id="datei-knopf">PDF-Datei auswählen</label>
 
-    <div id="fortschritt" hidden>
+    <div id="fortschritt" class="fortschritt" hidden>
       <div class="balken" id="balken"><div></div></div>
-      <div id="fortschritt-text" aria-live="polite"></div>
+      <div id="fortschritt-text" class="fortschritt-text" aria-live="polite"></div>
     </div>
 
     <div id="meldung" class="meldung" role="status" hidden></div>
   </section>
 
-  <section class="karte" id="ergebnis" hidden>
-    <h2>Geladenes PDF</h2>
-    <dl>
-      <dt>Quelle</dt><dd id="e-quelle"></dd>
-      <dt>Größe</dt><dd id="e-groesse"></dd>
-      <dt>Seiten</dt><dd id="e-seiten"></dd>
-    </dl>
-    <canvas id="vorschau" width="0" height="0" aria-label="Seite 1 des PDFs"></canvas>
+  <!-- 2. Inhalt -->
+  <section class="karte" id="inhalt" hidden>
+    <h2>2. Inhalt</h2>
+    <p class="info-zeile" id="info-zeile"></p>
+    <div id="analyse-status" class="meldung info" role="status" hidden></div>
+
+    <div id="inhalt-felder">
+      <div class="feld">
+        <label for="f-titel">Titel</label>
+        <textarea id="f-titel" rows="2"></textarea>
+      </div>
+      <div class="feld">
+        <label for="f-untertitel">Untertitel</label>
+        <textarea id="f-untertitel" rows="2"></textarea>
+      </div>
+      <div class="feld">
+        <label for="f-zusammenfassung">Zusammenfassung</label>
+        <textarea id="f-zusammenfassung" rows="5"></textarea>
+      </div>
+      <div class="feld">
+        <label for="f-kernpunkte">Kernpunkte (ein Punkt pro Zeile)</label>
+        <textarea id="f-kernpunkte" rows="5"></textarea>
+      </div>
+      <div class="feld" id="feld-zitat" hidden>
+        <label for="f-zitat">Zitat</label>
+        <textarea id="f-zitat" rows="3"></textarea>
+      </div>
+      <div class="reihe">
+        <button type="button" class="sekundaer" id="ki-knopf" hidden>Mit KI zusammenfassen</button>
+        <button type="button" class="primaer" id="aktualisieren-knopf">Karten aktualisieren</button>
+      </div>
+      <p class="hinweis" id="ki-hinweis">Tipp: Mit einem eigenen Claude-API-Schlüssel (Einstellungen) wird die Zusammenfassung per KI erstellt – inklusive Zitat-Karte.</p>
+    </div>
   </section>
 
+  <!-- 3. Karten -->
+  <section class="karte" id="karten" hidden>
+    <h2>3. Karten</h2>
+    <div id="karten-status" class="fortschritt-text" aria-live="polite"></div>
+    <div class="karten-raster" id="karten-raster"></div>
+    <div class="kachel-auswahl">
+      <button type="button" class="link-knopf" id="alle-knopf">Alle auswählen</button>
+      <button type="button" class="link-knopf" id="keine-knopf">Keine</button>
+    </div>
+  </section>
+
+  <!-- 4. Teilen -->
+  <section class="karte" id="teilen" hidden>
+    <h2>4. Teilen</h2>
+    <div class="feld">
+      <label for="begleittext">Begleittext</label>
+      <textarea id="begleittext" rows="4"></textarea>
+    </div>
+    <button type="button" class="knopf primaer" id="teilen-knopf" style="width:100%">Auswahl teilen</button>
+    <div class="reihe">
+      <button type="button" class="sekundaer" id="link-teilen-knopf">Nur Link teilen</button>
+      <button type="button" class="sekundaer" id="kopieren-knopf">Text kopieren</button>
+    </div>
+    <div id="teilen-meldung" class="meldung" role="status" hidden></div>
+  </section>
+
+  <!-- Einstellungen -->
   <section class="karte">
     <details id="einstellungen">
       <summary>Einstellungen</summary>
-      <label for="proxy" style="margin-top:8px">Proxy-Präfix (optional)</label>
-      <input type="text" id="proxy" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
-             placeholder="z. B. https://mein-proxy.example/?url=">
-      <p class="hinweis">Falls der Server das direkte Laden blockiert (CORS): Der Link wird URL-kodiert an
-        dieses Präfix angehängt. Wird nur auf diesem Gerät gespeichert.</p>
+      <div class="feld" style="margin-top:8px">
+        <label for="api-key">Claude-API-Schlüssel (optional)</label>
+        <input type="password" id="api-key" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-…">
+        <p class="hinweis">Für die KI-Zusammenfassung (Modell claude-haiku-5-5). Der Schlüssel wird nur auf diesem Gerät
+          gespeichert und direkt an api.anthropic.com geschickt. Jeder Aufruf wird über dein Anthropic-Konto abgerechnet.</p>
+      </div>
+      <div class="feld">
+        <label for="proxy">Proxy-Präfix (optional)</label>
+        <input type="text" id="proxy" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="z. B. https://mein-proxy.example/?url=">
+        <p class="hinweis">Falls der Server das direkte Laden blockiert (CORS): Der Link wird URL-kodiert an
+          dieses Präfix angehängt. Wird nur auf diesem Gerät gespeichert.</p>
+      </div>
     </details>
   </section>
 </main>
@@ -179,7 +269,10 @@
 <script>
 'use strict';
 
-/* ---------- Einstellungen (nur localStorage, fehlertolerant) ---------- */
+/* =====================================================================
+   Grundlagen
+   ===================================================================== */
+
 const Einstellungen = {
   lesen(schluessel, standard = '') {
     try { return localStorage.getItem('tt_' + schluessel) ?? standard; } catch (e) { return standard; }
@@ -192,31 +285,44 @@ const Einstellungen = {
   }
 };
 
-/* ---------- pdf.js ---------- */
 const PDFJS_VERSION = '3.11.174';
 if (window.pdfjsLib) {
   pdfjsLib.GlobalWorkerOptions.workerSrc =
     `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VERSION}/pdf.worker.min.js`;
 }
 
-/* ---------- Zustand (wird von späteren Schritten genutzt) ---------- */
+const KI_MODELL = 'claude-haiku-5-5';
+const FARBE = { blau: '#14213d', akzent: '#ff6b4a', hell: '#f4f1ea', text: '#1d2433' };
+const KARTE_B = 1080, KARTE_H = 1350, FUSS_H = 110;
+
 const zustand = {
-  pdf: null,        // PDFDocumentProxy
-  bytes: null,      // Uint8Array (Kopie der Rohdaten)
-  quelleUrl: '',    // Original-Link (ohne Proxy), leer bei Datei
+  pdf: null,          // PDFDocumentProxy
+  bytes: null,        // Uint8Array (Kopie der Rohdaten)
+  quelleUrl: '',      // Original-Link (ohne Proxy), leer bei Datei
   dateiname: '',
-  groesse: 0
+  groesse: 0,
+  lauf: 0,            // Zähler, um veraltete Arbeit abzubrechen
+  analyse: null,      // { titel, untertitel, text, bildSeiten[] }
+  karten: [],         // { id, name, blob, url }
+  auswahl: new Set(['titel', 'ueberblick']),
+  seitenCache: new Map(),
+  begleittextGeaendert: false
 };
 
-/* ---------- DOM ---------- */
 const $ = (id) => document.getElementById(id);
 const el = {
   form: $('link-form'), link: $('link'), ladenKnopf: $('laden-knopf'), abbrechen: $('abbrechen-knopf'),
   datei: $('datei'), dateiKnopf: $('datei-knopf'),
   fortschritt: $('fortschritt'), balken: $('balken'), fortschrittText: $('fortschritt-text'),
-  meldung: $('meldung'), proxy: $('proxy'),
-  ergebnis: $('ergebnis'), eQuelle: $('e-quelle'), eGroesse: $('e-groesse'), eSeiten: $('e-seiten'),
-  vorschau: $('vorschau')
+  meldung: $('meldung'), proxy: $('proxy'), apiKey: $('api-key'),
+  inhalt: $('inhalt'), infoZeile: $('info-zeile'), analyseStatus: $('analyse-status'),
+  fTitel: $('f-titel'), fUntertitel: $('f-untertitel'), fZusammenfassung: $('f-zusammenfassung'),
+  fKernpunkte: $('f-kernpunkte'), fZitat: $('f-zitat'), feldZitat: $('feld-zitat'),
+  kiKnopf: $('ki-knopf'), kiHinweis: $('ki-hinweis'), aktualisieren: $('aktualisieren-knopf'),
+  karten: $('karten'), kartenStatus: $('karten-status'), raster: $('karten-raster'),
+  alle: $('alle-knopf'), keine: $('keine-knopf'),
+  teilen: $('teilen'), begleittext: $('begleittext'), teilenKnopf: $('teilen-knopf'),
+  linkTeilen: $('link-teilen-knopf'), kopieren: $('kopieren-knopf'), teilenMeldung: $('teilen-meldung')
 };
 
 let laufenderAbruf = null; // AbortController
@@ -225,10 +331,10 @@ const mb = (bytes) => bytes < 102400
   ? Math.max(1, Math.round(bytes / 1024)).toLocaleString('de-DE') + ' KB'
   : (bytes / 1048576).toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' MB';
 
-function zeigeMeldung(text, art = 'fehler') {
-  el.meldung.textContent = text;
-  el.meldung.className = 'meldung ' + art;
-  el.meldung.hidden = !text;
+function zeigeMeldung(text, art = 'fehler', ziel = el.meldung) {
+  ziel.textContent = text;
+  ziel.className = 'meldung ' + art;
+  ziel.hidden = !text;
 }
 
 function setzeFortschritt(geladen, gesamt, prefix = 'Lade') {
@@ -255,7 +361,16 @@ function setzeBeschaeftigt(an) {
 
 function versteckeFortschritt() { el.fortschritt.hidden = true; }
 
-/* ---------- Link prüfen ---------- */
+function versteckeErgebnis() {
+  el.inhalt.hidden = true;
+  el.karten.hidden = true;
+  el.teilen.hidden = true;
+}
+
+/* =====================================================================
+   1. PDF laden
+   ===================================================================== */
+
 function normalisiereLink(roh) {
   let s = (roh || '').trim();
   if (!s) return null;
@@ -273,7 +388,6 @@ function abrufUrl(link) {
 }
 
 function istPdf(bytes) {
-  // "%PDF" kann laut Spezifikation innerhalb der ersten 1024 Bytes stehen
   const n = Math.min(bytes.length - 4, 1024);
   for (let i = 0; i <= n; i++) {
     if (bytes[i] === 0x25 && bytes[i + 1] === 0x50 && bytes[i + 2] === 0x44 && bytes[i + 3] === 0x46) return true;
@@ -281,14 +395,13 @@ function istPdf(bytes) {
   return false;
 }
 
-/* ---------- Laden per fetch mit Fortschritt ---------- */
 async function ladeVonLink(link) {
   const url = abrufUrl(link);
   const proxyAktiv = url !== link;
   laufenderAbruf = new AbortController();
   setzeBeschaeftigt(true);
   zeigeMeldung('');
-  el.ergebnis.hidden = true;
+  versteckeErgebnis();
   setzeFortschritt(0, 0, 'Verbinde');
 
   let antwort;
@@ -338,9 +451,7 @@ async function ladeVonLink(link) {
     return;
   }
   laufenderAbruf = null;
-
-  const dateiname = dateinameAusLink(link);
-  await oeffnePdf(bytes, { quelleUrl: link, dateiname });
+  await oeffnePdf(bytes, { quelleUrl: link, dateiname: dateinameAusLink(link) });
 }
 
 function dateinameAusLink(link) {
@@ -350,11 +461,10 @@ function dateinameAusLink(link) {
   } catch (e) { return 'dokument.pdf'; }
 }
 
-/* ---------- Laden per Datei-Auswahl ---------- */
-async function ladeVonDatei(datei) {
+async function ladeVonDatei(datei, quelleUrl = '') {
   if (!datei) return;
   zeigeMeldung('');
-  el.ergebnis.hidden = true;
+  versteckeErgebnis();
   setzeBeschaeftigt(true);
   el.abbrechen.hidden = true;
   setzeFortschritt(0, datei.size, 'Lese Datei');
@@ -367,11 +477,11 @@ async function ladeVonDatei(datei) {
     zeigeMeldung('Die Datei konnte nicht gelesen werden.');
     return;
   }
-  await oeffnePdf(bytes, { quelleUrl: '', dateiname: datei.name || 'dokument.pdf' });
+  await oeffnePdf(bytes, { quelleUrl, dateiname: datei.name || 'dokument.pdf' });
 }
 
-/* ---------- PDF mit pdf.js öffnen ---------- */
 async function oeffnePdf(bytes, { quelleUrl, dateiname }) {
+  const lauf = ++zustand.lauf;
   try {
     if (!window.pdfjsLib) {
       throw Object.assign(new Error('pdf.js fehlt'), { benutzer: 'Die PDF-Bibliothek konnte nicht geladen werden. Bist du online? Bitte Seite neu laden.' });
@@ -381,24 +491,22 @@ async function oeffnePdf(bytes, { quelleUrl, dateiname }) {
     }
     el.fortschrittText.textContent = 'Öffne PDF …';
     if (zustand.pdf) { try { await zustand.pdf.destroy(); } catch (e) {} }
-    // pdf.js übernimmt den Puffer – daher eine Kopie für spätere Schritte behalten
-    const kopie = bytes.slice();
+    const kopie = bytes.slice(); // pdf.js übernimmt den Puffer
     const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
 
-    Object.assign(zustand, { pdf, bytes: kopie, quelleUrl, dateiname, groesse: kopie.length });
-
-    el.eQuelle.textContent = quelleUrl || dateiname;
-    el.eGroesse.textContent = mb(kopie.length);
-    el.eSeiten.textContent = String(pdf.numPages);
-    el.ergebnis.hidden = false;
-    await zeichneSeite1(pdf);
-
+    Object.assign(zustand, { pdf, bytes: kopie, quelleUrl, dateiname, groesse: kopie.length, analyse: null });
+    zustand.seitenCache.clear();
+    zustand.auswahl = new Set(['titel', 'ueberblick']);
+    zustand.begleittextGeaendert = false;
     versteckeFortschritt();
     zeigeMeldung(`PDF geladen: ${pdf.numPages} ${pdf.numPages === 1 ? 'Seite' : 'Seiten'}, ${mb(kopie.length)}.`, 'ok');
+    setzeBeschaeftigt(false);
     document.dispatchEvent(new CustomEvent('pdf-geladen', { detail: zustand }));
+    await analysieren(lauf);
   } catch (e) {
+    console.error(e);
     versteckeFortschritt();
-    el.ergebnis.hidden = true;
+    versteckeErgebnis();
     let text = e.benutzer;
     if (!text) {
       text = e && e.name === 'PasswordException'
@@ -411,22 +519,707 @@ async function oeffnePdf(bytes, { quelleUrl, dateiname }) {
   }
 }
 
-async function zeichneSeite1(pdf) {
-  const seite = await pdf.getPage(1);
-  const basis = seite.getViewport({ scale: 1 });
-  const zielBreite = Math.min(540, el.vorschau.parentElement.clientWidth || 540);
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const vp = seite.getViewport({ scale: (zielBreite / basis.width) * dpr });
-  el.vorschau.width = Math.round(vp.width);
-  el.vorschau.height = Math.round(vp.height);
-  el.vorschau.style.width = Math.round(vp.width / dpr) + 'px';
-  const ctx = el.vorschau.getContext('2d');
-  ctx.fillStyle = '#fff';
-  ctx.fillRect(0, 0, el.vorschau.width, el.vorschau.height);
-  await seite.render({ canvasContext: ctx, viewport: vp }).promise;
+/* =====================================================================
+   2. Inhalt auswerten
+   ===================================================================== */
+
+const veraltet = (lauf) => lauf !== zustand.lauf;
+
+function saeubern(s) {
+  return (s || '')
+    .replace(/­/g, '')                                       // weiches Trennzeichen
+    .replace(/(\p{L})[-‐‑]\s*\n\s*(\p{Ll})/gu, '$1$2')  // Silbentrennung am Zeilenende
+    .replace(/\s*\n\s*/g, ' ')
+    .replace(/[ \t ]+/g, ' ')
+    .trim();
 }
 
-/* ---------- Ereignisse ---------- */
+function schriftGroesse(item) {
+  const t = item.transform;
+  return Math.round(Math.hypot(t[2], t[3]) * 10) / 10;
+}
+
+function itemsZuText(items) {
+  let s = '';
+  let letztesY = null;
+  for (const it of items) {
+    const y = it.transform ? it.transform[5] : null;
+    if (letztesY !== null && y !== null && Math.abs(y - letztesY) > 1 && !/\s$/.test(s)) s += '\n';
+    s += it.str;
+    if (it.hasEOL) s += '\n';
+    letztesY = y;
+  }
+  return s;
+}
+
+async function analysiereSeite1(pdf) {
+  const seite = await pdf.getPage(1);
+  const tc = await seite.getTextContent();
+  const items = tc.items.filter((it) => it.str && it.str.trim() && it.transform);
+  // Gruppen nach Schriftgröße; Fließtext = Größe mit den meisten Zeichen
+  const gruppen = new Map();
+  for (const it of items) {
+    const g = schriftGroesse(it);
+    if (!gruppen.has(g)) gruppen.set(g, []);
+    gruppen.get(g).push(it);
+  }
+  let koerper = 0, koerperZeichen = -1;
+  for (const [g, liste] of gruppen) {
+    const n = liste.reduce((a, it) => a + it.str.length, 0);
+    if (n > koerperZeichen) { koerperZeichen = n; koerper = g; }
+  }
+  const sortiert = [...gruppen.keys()].sort((a, b) => b - a);
+  let titel = '', untertitel = '', titelGroesse = 0;
+  // Größte Schrift mit genug Text (überspringt z. B. ein großes Logo-Wort)
+  for (const g of sortiert) {
+    const text = saeubern(itemsZuText(gruppen.get(g)));
+    if (text.replace(/\s/g, '').length >= 12 && (g > koerper || gruppen.size === 1)) { titel = text; titelGroesse = g; break; }
+  }
+  if (titel) {
+    for (const g of sortiert) {
+      if (g >= titelGroesse || g <= koerper * 1.1) continue;
+      const text = saeubern(itemsZuText(gruppen.get(g)));
+      if (text.length >= 12 && text.length <= 220) { untertitel = text; break; }
+    }
+  }
+  return { titel, untertitel, text: itemsZuText(tc.items) };
+}
+
+async function analysieren(lauf) {
+  const pdf = zustand.pdf;
+  el.inhalt.hidden = false;
+  el.infoZeile.textContent = `${zustand.quelleUrl || zustand.dateiname} · ${pdf.numPages} Seiten · ${mb(zustand.groesse)}`;
+  zeigeMeldung('Analysiere Seite 1 …', 'info', el.analyseStatus);
+  for (const f of [el.fTitel, el.fUntertitel, el.fZusammenfassung, el.fKernpunkte, el.fZitat]) f.value = '';
+  el.feldZitat.hidden = true;
+  aktualisiereKiKnopf();
+
+  // Titel: größte Schrift auf Seite 1, sonst Metadaten, sonst Dateiname
+  let s1 = { titel: '', untertitel: '', text: '' };
+  try { s1 = await analysiereSeite1(pdf); } catch (e) { console.warn(e); }
+  if (veraltet(lauf)) return;
+  let titel = s1.titel;
+  if (!titel) {
+    try {
+      const meta = await pdf.getMetadata();
+      titel = (meta && meta.info && meta.info.Title || '').trim();
+    } catch (e) {}
+  }
+  if (!titel) titel = zustand.dateiname.replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ').trim();
+
+  // Text der ersten 8 Seiten
+  let roh = s1.text + '\n';
+  const bis = Math.min(8, pdf.numPages);
+  for (let i = 2; i <= bis; i++) {
+    zeigeMeldung(`Lese Text, Seite ${i} von ${bis} …`, 'info', el.analyseStatus);
+    try {
+      const tc = await (await pdf.getPage(i)).getTextContent();
+      roh += itemsZuText(tc.items) + '\n';
+    } catch (e) { console.warn(e); }
+    if (veraltet(lauf)) return;
+  }
+  const text = saeubern(roh);
+
+  // Seiten mit Abbildungen
+  const bildSeiten = await findeBildSeiten(pdf, lauf);
+  if (veraltet(lauf)) return;
+
+  zustand.analyse = { titel, untertitel: s1.untertitel, text, bildSeiten };
+  const regel = regelZusammenfassung(text, titel);
+  setzeFelder({ titel, untertitel: s1.untertitel, zusammenfassung: regel.zusammenfassung, kernpunkte: regel.kernpunkte, zitat: '' });
+
+  if (text.length < 80) {
+    zeigeMeldung('Das PDF enthält kaum Text (vielleicht gescannt). Titel und Zusammenfassung bitte von Hand eintragen.', 'fehler', el.analyseStatus);
+  } else {
+    zeigeMeldung('', 'info', el.analyseStatus);
+  }
+  if (!zustand.begleittextGeaendert) setzeBegleittext();
+  await erzeugeKarten(lauf);
+
+  if (Einstellungen.lesen('apikey') && text.length >= 80 && !veraltet(lauf)) {
+    await kiZusammenfassung(lauf);
+  }
+}
+
+async function findeBildSeiten(pdf, lauf) {
+  const OPS = pdfjsLib.OPS;
+  const bildOps = new Set([OPS.paintImageXObject, OPS.paintInlineImageXObject, OPS.paintImageMaskXObject,
+    OPS.paintImageXObjectRepeat, OPS.paintImageMaskXObjectRepeat, OPS.paintInlineImageXObjectGroup,
+    OPS.paintImageMaskXObjectGroup, OPS.paintJpegXObject].filter((x) => typeof x === 'number'));
+  const bis = Math.min(30, pdf.numPages);
+  const treffer = [];
+  for (let i = 2; i <= bis; i++) {
+    zeigeMeldung(`Suche Abbildungen, Seite ${i} von ${bis} …`, 'info', el.analyseStatus);
+    try {
+      const ol = await (await pdf.getPage(i)).getOperatorList();
+      let n = 0;
+      for (const fn of ol.fnArray) if (bildOps.has(fn)) n++;
+      if (n > 0) treffer.push({ seite: i, n });
+    } catch (e) { console.warn(e); }
+    if (veraltet(lauf)) return [];
+  }
+  return treffer.sort((a, b) => b.n - a.n || a.seite - b.seite).slice(0, 4).map((t) => t.seite).sort((a, b) => a - b);
+}
+
+function saetze(text) {
+  return text
+    .split(/(?<=[.!?…])\s+(?=[„"»(]?[A-ZÄÖÜ0-9])/u)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+function gueltigerSatz(s) {
+  if (s.length < 40 || s.length > 320) return false;
+  if (s.split(/\s+/).length < 6) return false;
+  if (/https?:|www\.|@|doi|ISSN|ISBN|©/i.test(s)) return false;
+  const ziffern = (s.match(/\d/g) || []).length;
+  if (ziffern / s.length > 0.15) return false;
+  return true;
+}
+
+function kuerzen(s, max) {
+  if (s.length <= max) return s;
+  const schnitt = s.slice(0, max - 1);
+  const leer = schnitt.lastIndexOf(' ');
+  return (leer > max * 0.6 ? schnitt.slice(0, leer) : schnitt).replace(/[,;:\s]+$/, '') + ' …';
+}
+
+function regelZusammenfassung(text, titel) {
+  if (!text) return { zusammenfassung: '', kernpunkte: [] };
+  let start = 0;
+  const m = /\b(Zusammenfassung|Abstract|Kurzfassung|Einleitung|Einführung)\b\s*[:.\-–]?\s*/i.exec(text);
+  if (m) start = m.index + m[0].length;
+  else if (titel) {
+    const i = text.indexOf(titel.slice(0, 40));
+    if (i >= 0) start = i + titel.length;
+  }
+  let kandidaten = saetze(text.slice(start)).filter(gueltigerSatz);
+  if (!kandidaten.length) kandidaten = saetze(text).filter(gueltigerSatz);
+
+  const zus = [];
+  let laenge = 0;
+  for (const s of kandidaten) {
+    if (zus.length >= 3 || laenge + s.length > 480) break;
+    zus.push(s); laenge += s.length;
+  }
+  if (!zus.length && kandidaten[0]) zus.push(kuerzen(kandidaten[0], 480));
+
+  const schluessel = /\b(zeig|ergeb|ergib|wichtig|zentral|ziel|fazit|deutlich|entscheidend|studie|befund|empfehl|sollte|ermöglich|kernfrage|insbesondere|vor allem|lern|schüler|lehrkr|unterricht)\w*/gi;
+  const genutzt = new Set(zus);
+  const titelAnfang = (titel || '').slice(0, 30);
+  const bewertet = saetze(text.slice(start)).filter((s) => {
+    if (!gueltigerSatz(s) || genutzt.has(s) || (titelAnfang && s.includes(titelAnfang))) return false;
+    genutzt.add(s); // doppelte Sätze (z. B. Kopfzeilen) nur einmal
+    return true;
+  }).map((s, i) => {
+    let p = (s.match(schluessel) || []).length * 2;
+    if (/\d/.test(s)) p += 1;
+    if (/%|Prozent/.test(s)) p += 1;
+    if (s.length > 60 && s.length < 200) p += 1;
+    if (/Abbildung|Abb\.|Tabelle|Tab\.|et al\.|vgl\./.test(s)) p -= 3;
+    return { s, p, i };
+  });
+  const kernpunkte = bewertet
+    .filter((b) => b.p > 0)
+    .sort((a, b) => b.p - a.p || a.i - b.i)
+    .slice(0, 4)
+    .sort((a, b) => a.i - b.i)
+    .map((b) => kuerzen(b.s, 180));
+
+  return { zusammenfassung: zus.join(' '), kernpunkte };
+}
+
+function setzeFelder(d) {
+  el.fTitel.value = d.titel || '';
+  el.fUntertitel.value = d.untertitel || '';
+  el.fZusammenfassung.value = d.zusammenfassung || '';
+  el.fKernpunkte.value = (d.kernpunkte || []).join('\n');
+  el.fZitat.value = d.zitat || '';
+  el.feldZitat.hidden = !d.zitat;
+}
+
+function leseFelder() {
+  return {
+    titel: el.fTitel.value.trim(),
+    untertitel: el.fUntertitel.value.trim(),
+    zusammenfassung: el.fZusammenfassung.value.trim(),
+    kernpunkte: el.fKernpunkte.value.split('\n').map((s) => s.replace(/^\s*(?:[-•*]|\d+[.)])\s*/, '').trim()).filter(Boolean),
+    zitat: el.fZitat.value.trim()
+  };
+}
+
+function aktualisiereKiKnopf() {
+  const hatSchluessel = !!Einstellungen.lesen('apikey');
+  el.kiKnopf.hidden = !hatSchluessel;
+  el.kiHinweis.hidden = hatSchluessel;
+}
+
+async function kiZusammenfassung(lauf = zustand.lauf) {
+  const schluessel = Einstellungen.lesen('apikey');
+  if (!schluessel || !zustand.analyse) return;
+  const a = zustand.analyse;
+  el.kiKnopf.disabled = true;
+  zeigeMeldung('KI fasst zusammen …', 'info', el.analyseStatus);
+  const auftrag =
+`Du bekommst den Text eines Fachartikels aus der Zeitschrift „Tedu“. Erstelle daraus einen Teaser zum Teilen in WhatsApp.
+Antworte ausschließlich mit einem JSON-Objekt, ohne Markdown, in genau diesem Format:
+{"titel": "Titel des Artikels", "untertitel": "kurzer Untertitel oder Autor:innen, max. 120 Zeichen", "zusammenfassung": "2–3 Sätze auf Deutsch, max. 350 Zeichen", "kernpunkte": ["3–4 kurze Kernaussagen, je max. 110 Zeichen"], "zitat": "ein prägnanter, wörtlicher Satz aus dem Text, max. 160 Zeichen"}
+
+Erkannter Titel (kann ungenau sein): ${a.titel}
+
+Artikeltext (Auszug):
+${a.text.slice(0, 14000)}`;
+
+  try {
+    const antwort = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-api-key': schluessel,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: KI_MODELL,
+        max_tokens: 1024,
+        messages: [{ role: 'user', content: auftrag }]
+      })
+    });
+    const daten = await antwort.json().catch(() => null);
+    if (!antwort.ok) {
+      const grund = daten && daten.error && daten.error.message ? daten.error.message : `HTTP ${antwort.status}`;
+      throw new Error(antwort.status === 401 ? 'Der API-Schlüssel wurde abgelehnt.' : 'Die KI-Anfrage ist fehlgeschlagen: ' + grund + '.');
+    }
+    if (veraltet(lauf)) return;
+    const roh = (daten.content || []).filter((c) => c.type === 'text').map((c) => c.text).join('');
+    const json = roh.match(/\{[\s\S]*\}/);
+    if (!json) throw new Error('Die KI-Antwort war kein JSON.');
+    const k = JSON.parse(json[0]);
+    const str = (v) => (typeof v === 'string' ? v.trim() : '');
+    const alt = leseFelder();
+    setzeFelder({
+      titel: str(k.titel) || alt.titel,
+      untertitel: str(k.untertitel) || alt.untertitel,
+      zusammenfassung: str(k.zusammenfassung) || alt.zusammenfassung,
+      kernpunkte: Array.isArray(k.kernpunkte) && k.kernpunkte.length ? k.kernpunkte.map(str).filter(Boolean).slice(0, 5) : alt.kernpunkte,
+      zitat: str(k.zitat)
+    });
+    if (str(k.zitat)) zustand.auswahl.add('zitat');
+    zeigeMeldung('KI-Zusammenfassung übernommen. Du kannst alles noch anpassen.', 'ok', el.analyseStatus);
+    if (!zustand.begleittextGeaendert) setzeBegleittext();
+    await erzeugeKarten(lauf);
+  } catch (e) {
+    console.warn(e);
+    if (veraltet(lauf)) return;
+    const text = e instanceof TypeError
+      ? 'Die KI ist nicht erreichbar (offline?). Die Zusammenfassung ohne KI bleibt stehen.'
+      : (e.message || 'Die KI-Anfrage ist fehlgeschlagen.') + ' Die Zusammenfassung ohne KI bleibt stehen.';
+    zeigeMeldung(text, 'fehler', el.analyseStatus);
+  } finally {
+    el.kiKnopf.disabled = false;
+  }
+}
+
+/* =====================================================================
+   3. Karten erzeugen
+   ===================================================================== */
+
+let schriftenGeladen = null;
+function ladeSchriften() {
+  if (!schriftenGeladen) {
+    schriftenGeladen = (document.fonts && document.fonts.load
+      ? Promise.all(['800 80px Archivo', '600 40px Archivo', '400 40px Inter', '600 40px Inter']
+          .map((f) => document.fonts.load(f).catch(() => null)))
+      : Promise.resolve()).then(() => null);
+  }
+  return schriftenGeladen;
+}
+
+const SCHRIFT = {
+  titel: (g) => `800 ${g}px Archivo, Inter, sans-serif`,
+  titel600: (g) => `600 ${g}px Archivo, Inter, sans-serif`,
+  text: (g) => `400 ${g}px Inter, sans-serif`,
+  text600: (g) => `600 ${g}px Inter, sans-serif`
+};
+
+function umbrechen(ctx, text, maxB) {
+  const zeilen = [];
+  for (const absatz of String(text).split('\n')) {
+    const woerter = absatz.split(/\s+/).filter(Boolean);
+    let zeile = '';
+    for (let w of woerter) {
+      // überlange Wörter hart trennen
+      while (ctx.measureText(w).width > maxB && w.length > 1) {
+        let n = w.length - 1;
+        while (n > 1 && ctx.measureText(w.slice(0, n) + '-').width > maxB) n--;
+        if (zeile) { zeilen.push(zeile); zeile = ''; }
+        zeilen.push(w.slice(0, n) + '-');
+        w = w.slice(n);
+      }
+      const probe = zeile ? zeile + ' ' + w : w;
+      if (ctx.measureText(probe).width <= maxB) zeile = probe;
+      else { if (zeile) zeilen.push(zeile); zeile = w; }
+    }
+    if (zeile) zeilen.push(zeile);
+  }
+  return zeilen;
+}
+
+/** Größte Schriftgröße, bei der der Text in maxB × maxH passt; sonst kleinste Größe, gekürzt. */
+function einpassen(ctx, text, { schrift, maxB, maxH, start, min, zeilenFaktor = 1.2, maxZeilen = Infinity }) {
+  for (let g = start; g >= min; g -= 2) {
+    ctx.font = schrift(g);
+    const zeilen = umbrechen(ctx, text, maxB);
+    if (zeilen.length * g * zeilenFaktor <= maxH && zeilen.length <= maxZeilen) return { g, zeilen, h: zeilen.length * g * zeilenFaktor, zeilenFaktor };
+  }
+  ctx.font = schrift(min);
+  let zeilen = umbrechen(ctx, text, maxB);
+  const passt = Math.max(1, Math.min(maxZeilen, Math.floor(maxH / (min * zeilenFaktor))));
+  if (zeilen.length > passt) {
+    zeilen = zeilen.slice(0, passt);
+    let letzte = zeilen[passt - 1];
+    while (letzte && ctx.measureText(letzte + ' …').width > maxB) letzte = letzte.replace(/\s*\S+$/, '');
+    zeilen[passt - 1] = (letzte || '') + ' …';
+  }
+  return { g: min, zeilen, h: zeilen.length * min * zeilenFaktor, zeilenFaktor };
+}
+
+function zeichneZeilen(ctx, block, x, y, schrift, farbe) {
+  ctx.font = schrift(block.g);
+  ctx.fillStyle = farbe;
+  ctx.textBaseline = 'top';
+  const lh = block.g * block.zeilenFaktor;
+  block.zeilen.forEach((z, i) => ctx.fillText(z, x, y + i * lh + (lh - block.g) / 2));
+  return y + block.h;
+}
+
+function neueKarte(hintergrund) {
+  const c = document.createElement('canvas');
+  c.width = KARTE_B; c.height = KARTE_H;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = hintergrund;
+  ctx.fillRect(0, 0, KARTE_B, KARTE_H);
+  return { c, ctx };
+}
+
+function domain() {
+  try { if (zustand.quelleUrl) return new URL(zustand.quelleUrl).hostname.replace(/^www\./, ''); } catch (e) {}
+  return 'tec-edu.net';
+}
+
+function fussleiste(ctx, dunkel, aufAkzent = false) {
+  const y = KARTE_H - FUSS_H;
+  ctx.fillStyle = dunkel ? 'rgba(255,255,255,0.08)' : FARBE.blau;
+  ctx.fillRect(0, y, KARTE_B, FUSS_H);
+  ctx.fillStyle = aufAkzent ? '#fff' : FARBE.akzent;
+  ctx.fillRect(70, y + FUSS_H / 2 - 9, 18, 18);
+  ctx.font = SCHRIFT.text600(32);
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#fff';
+  const n = zustand.pdf ? zustand.pdf.numPages : 0;
+  ctx.textAlign = 'left';
+  ctx.fillText(`PDF · ${n} ${n === 1 ? 'Seite' : 'Seiten'}`, 108, y + FUSS_H / 2);
+  ctx.textAlign = 'right';
+  ctx.globalAlpha = 0.8;
+  ctx.fillText(domain(), KARTE_B - 70, y + FUSS_H / 2);
+  ctx.globalAlpha = 1;
+  ctx.textAlign = 'left';
+}
+
+function etikett(ctx, text, y, farbe = FARBE.akzent) {
+  ctx.font = SCHRIFT.text600(30);
+  ctx.fillStyle = farbe;
+  ctx.textBaseline = 'top';
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '4px';
+  ctx.fillText(text.toUpperCase(), 90, y);
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+}
+
+async function seitenBild(nr, zielB, zielH) {
+  const schluessel = `${nr}:${zielB}x${zielH}`;
+  if (zustand.seitenCache.has(schluessel)) return zustand.seitenCache.get(schluessel);
+  const seite = await zustand.pdf.getPage(nr);
+  const basis = seite.getViewport({ scale: 1 });
+  const skala = Math.min(zielB / basis.width, zielH / basis.height);
+  const vp = seite.getViewport({ scale: skala });
+  const c = document.createElement('canvas');
+  c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, c.width, c.height);
+  await seite.render({ canvasContext: ctx, viewport: vp }).promise;
+  zustand.seitenCache.set(schluessel, c);
+  return c;
+}
+
+function zeichneSeitenbild(ctx, bild, box) {
+  const x = Math.round(box.x + (box.b - bild.width) / 2);
+  const y = Math.round(box.y + (box.h - bild.height) / 2);
+  ctx.save();
+  ctx.shadowColor = 'rgba(20,33,61,0.35)';
+  ctx.shadowBlur = 50;
+  ctx.shadowOffsetY = 18;
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(x, y, bild.width, bild.height);
+  ctx.restore();
+  ctx.drawImage(bild, x, y);
+}
+
+async function karteTitelbild() {
+  const { c, ctx } = neueKarte(FARBE.hell);
+  const box = { x: 80, y: 70, b: KARTE_B - 160, h: KARTE_H - FUSS_H - 70 - 60 };
+  zeichneSeitenbild(ctx, await seitenBild(1, box.b, box.h), box);
+  fussleiste(ctx, false);
+  return c;
+}
+
+function karteUeberblick(d) {
+  const { c, ctx } = neueKarte(FARBE.blau);
+  const x = 90, b = KARTE_B - 180;
+  const unten = KARTE_H - FUSS_H - 70;
+  etikett(ctx, 'Überblick', 100);
+  let y = 160;
+  const titel = einpassen(ctx, d.titel || 'Ohne Titel', { schrift: SCHRIFT.titel, maxB: b, maxH: 430, start: 86, min: 46, zeilenFaktor: 1.1 });
+  y = zeichneZeilen(ctx, titel, x, y, SCHRIFT.titel, '#fff') + 24;
+  if (d.untertitel) {
+    const ut = einpassen(ctx, d.untertitel, { schrift: SCHRIFT.text, maxB: b, maxH: 150, start: 40, min: 28, zeilenFaktor: 1.3 });
+    y = zeichneZeilen(ctx, ut, x, y, SCHRIFT.text, '#c9d1e3') + 20;
+  }
+  ctx.fillStyle = FARBE.akzent;
+  ctx.fillRect(x, y + 10, 120, 8);
+  y += 60;
+  if (d.zusammenfassung && unten - y > 60) {
+    const zf = einpassen(ctx, d.zusammenfassung, { schrift: SCHRIFT.text, maxB: b, maxH: unten - y, start: 52, min: 26, zeilenFaktor: 1.45 });
+    zeichneZeilen(ctx, zf, x, y, SCHRIFT.text, '#eef1f7');
+  }
+  fussleiste(ctx, true);
+  return c;
+}
+
+function karteKernpunkte(d) {
+  const { c, ctx } = neueKarte(FARBE.hell);
+  const x = 90, b = KARTE_B - 180;
+  const unten = KARTE_H - FUSS_H - 60;
+  etikett(ctx, 'Das Wichtigste', 100);
+  const kopf = einpassen(ctx, d.titel || '', { schrift: SCHRIFT.titel600, maxB: b, maxH: 110, start: 42, min: 30, zeilenFaktor: 1.2, maxZeilen: 2 });
+  let y = zeichneZeilen(ctx, kopf, x, 150, SCHRIFT.titel600, FARBE.blau) + 50;
+
+  const punkte = d.kernpunkte.slice(0, 5);
+  const kreis = 64, abstand = 40, textX = x + kreis + 30, textB = b - kreis - 30;
+  const verfuegbar = unten - y;
+  let g = 54, bloecke = [];
+  for (; g >= 26; g -= 2) {
+    ctx.font = SCHRIFT.text(g);
+    bloecke = punkte.map((p) => umbrechen(ctx, p, textB));
+    const h = bloecke.reduce((a, z) => a + Math.max(kreis, z.length * g * 1.35), 0) + abstand * (punkte.length - 1);
+    if (h <= verfuegbar) break;
+  }
+  g = Math.max(g, 26);
+  for (let i = 0; i < punkte.length; i++) {
+    const zeilen = bloecke[i];
+    const blockH = Math.max(kreis, zeilen.length * g * 1.35);
+    if (y + blockH > unten) break;
+    ctx.fillStyle = FARBE.akzent;
+    ctx.beginPath();
+    ctx.arc(x + kreis / 2, y + kreis / 2, kreis / 2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.font = SCHRIFT.titel(34);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(String(i + 1), x + kreis / 2, y + kreis / 2 + 2);
+    ctx.textAlign = 'left';
+    const textY = y + Math.max(0, (kreis - g * 1.35) / 2);
+    zeichneZeilen(ctx, { g, zeilen, h: zeilen.length * g * 1.35, zeilenFaktor: 1.35 }, textX, textY, SCHRIFT.text, FARBE.text);
+    y += blockH + abstand;
+  }
+  fussleiste(ctx, false);
+  return c;
+}
+
+function karteZitat(d) {
+  const { c, ctx } = neueKarte(FARBE.akzent);
+  const x = 90, b = KARTE_B - 180;
+  ctx.fillStyle = 'rgba(255,255,255,0.28)';
+  ctx.font = SCHRIFT.titel(420);
+  ctx.textBaseline = 'top';
+  ctx.fillText('„', 50, -170);
+  const unten = KARTE_H - FUSS_H - 80;
+  const quelle = einpassen(ctx, '— ' + (d.titel || ''), { schrift: SCHRIFT.text600, maxB: b, maxH: 90, start: 32, min: 26, zeilenFaktor: 1.3, maxZeilen: 2 });
+  const zitatMaxH = unten - 300 - quelle.h - 50;
+  const zitat = einpassen(ctx, d.zitat, { schrift: SCHRIFT.titel, maxB: b, maxH: zitatMaxH, start: 80, min: 40, zeilenFaktor: 1.18 });
+  const y = 300 + Math.max(0, (zitatMaxH - zitat.h) / 2);
+  const ende = zeichneZeilen(ctx, zitat, x, y, SCHRIFT.titel, '#fff');
+  ctx.globalAlpha = 0.9;
+  zeichneZeilen(ctx, quelle, x, ende + 50, SCHRIFT.text600, '#fff');
+  ctx.globalAlpha = 1;
+  fussleiste(ctx, true, true);
+  return c;
+}
+
+async function karteSeite(nr) {
+  const { c, ctx } = neueKarte(FARBE.blau);
+  etikett(ctx, `Seite ${nr}`, 70);
+  const box = { x: 70, y: 140, b: KARTE_B - 140, h: KARTE_H - FUSS_H - 140 - 50 };
+  zeichneSeitenbild(ctx, await seitenBild(nr, box.b, box.h), box);
+  fussleiste(ctx, true);
+  return c;
+}
+
+const alsJpeg = (c) => new Promise((ok, fehler) =>
+  c.toBlob((b) => (b ? ok(b) : fehler(new Error('toBlob fehlgeschlagen'))), 'image/jpeg', 0.9));
+
+async function erzeugeKarten(lauf = zustand.lauf) {
+  if (!zustand.pdf || !zustand.analyse) return;
+  el.karten.hidden = false;
+  el.teilen.hidden = false;
+  el.aktualisieren.disabled = true;
+  el.kartenStatus.textContent = 'Erzeuge Karten …';
+  try {
+    await ladeSchriften();
+    const d = leseFelder();
+    const plan = [
+      { id: 'titel', name: 'Titelbild', bauen: () => karteTitelbild() },
+      { id: 'ueberblick', name: 'Überblick', bauen: () => karteUeberblick(d) }
+    ];
+    if (d.kernpunkte.length) plan.push({ id: 'kernpunkte', name: 'Das Wichtigste', bauen: () => karteKernpunkte(d) });
+    if (d.zitat) plan.push({ id: 'zitat', name: 'Zitat', bauen: () => karteZitat(d) });
+    for (const nr of zustand.analyse.bildSeiten) plan.push({ id: 'seite' + nr, name: 'Seite ' + nr, bauen: () => karteSeite(nr) });
+
+    const neu = [];
+    for (let i = 0; i < plan.length; i++) {
+      el.kartenStatus.textContent = `Erzeuge Karte ${i + 1} von ${plan.length} …`;
+      const canvas = await plan[i].bauen();
+      if (veraltet(lauf)) return;
+      const blob = await alsJpeg(canvas);
+      neu.push({ id: plan[i].id, name: plan[i].name, blob, url: URL.createObjectURL(blob) });
+    }
+    if (veraltet(lauf)) { neu.forEach((k) => URL.revokeObjectURL(k.url)); return; }
+    zustand.karten.forEach((k) => URL.revokeObjectURL(k.url));
+    zustand.karten = neu;
+    zeigeKarten();
+    el.kartenStatus.textContent = 'Tippe auf eine Karte, um sie aus- oder abzuwählen.';
+  } catch (e) {
+    console.error(e);
+    if (!veraltet(lauf)) el.kartenStatus.textContent = 'Beim Erzeugen der Karten ist ein Fehler aufgetreten.';
+  } finally {
+    el.aktualisieren.disabled = false;
+  }
+}
+
+function zeigeKarten() {
+  el.raster.replaceChildren();
+  for (const k of zustand.karten) {
+    const kachel = document.createElement('label');
+    kachel.className = 'kachel';
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = zustand.auswahl.has(k.id);
+    cb.setAttribute('aria-label', k.name + ' auswählen');
+    const img = document.createElement('img');
+    img.src = k.url;
+    img.alt = k.name;
+    img.width = 216; img.height = 270;
+    const name = document.createElement('span');
+    name.textContent = k.name;
+    kachel.append(img, cb, name);
+    kachel.classList.toggle('gewaehlt', cb.checked);
+    cb.addEventListener('change', () => {
+      if (cb.checked) zustand.auswahl.add(k.id); else zustand.auswahl.delete(k.id);
+      kachel.classList.toggle('gewaehlt', cb.checked);
+      aktualisiereTeilenKnopf();
+    });
+    el.raster.append(kachel);
+  }
+  aktualisiereTeilenKnopf();
+}
+
+function gewaehlteKarten() {
+  return zustand.karten.filter((k) => zustand.auswahl.has(k.id));
+}
+
+function aktualisiereTeilenKnopf() {
+  const n = gewaehlteKarten().length;
+  el.teilenKnopf.textContent = n ? `Auswahl teilen (${n} ${n === 1 ? 'Bild' : 'Bilder'})` : 'Auswahl teilen';
+  el.teilenKnopf.disabled = n === 0;
+}
+
+/* =====================================================================
+   4. Teilen
+   ===================================================================== */
+
+function setzeBegleittext() {
+  const titel = el.fTitel.value.trim() || zustand.dateiname;
+  el.begleittext.value = [titel, zustand.quelleUrl].filter(Boolean).join('\n');
+}
+
+function dateiName(k, i) {
+  const basis = (el.fTitel.value || 'tedu').toLowerCase()
+    .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'tedu';
+  return `${basis}-${i + 1}-${k.id}.jpg`;
+}
+
+function waLink(text) { return 'https://wa.me/?text=' + encodeURIComponent(text); }
+
+function herunterladen(url, name) {
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.append(a); a.click(); a.remove();
+}
+
+el.teilenKnopf.addEventListener('click', async () => {
+  const karten = gewaehlteKarten();
+  if (!karten.length) return;
+  const text = el.begleittext.value.trim();
+  const titel = el.fTitel.value.trim() || 'Tedu';
+  const dateien = karten.map((k, i) => new File([k.blob], dateiName(k, i), { type: 'image/jpeg' }));
+  zeigeMeldung('', 'ok', el.teilenMeldung);
+
+  if (navigator.canShare && navigator.share && navigator.canShare({ files: dateien })) {
+    try {
+      await navigator.share({ files: dateien, text, title: titel });
+    } catch (e) {
+      if (e.name !== 'AbortError') {
+        zeigeMeldung('Teilen hat nicht geklappt: ' + (e.message || e.name) + '. Versuch es mit weniger Bildern.', 'fehler', el.teilenMeldung);
+      }
+    }
+    return;
+  }
+  // Fallback (Desktop): Bilder herunterladen und WhatsApp mit Text öffnen
+  karten.forEach((k, i) => herunterladen(k.url, dateiName(k, i)));
+  window.open(waLink(text), '_blank', 'noopener');
+  zeigeMeldung(`Dein Browser kann keine Bilder direkt teilen. ${karten.length === 1 ? 'Das Bild wurde' : 'Die Bilder wurden'} heruntergeladen ` +
+    'und WhatsApp mit dem Text geöffnet – hänge sie dort an.', 'info', el.teilenMeldung);
+});
+
+el.linkTeilen.addEventListener('click', async () => {
+  const text = el.begleittext.value.trim();
+  zeigeMeldung('', 'ok', el.teilenMeldung);
+  if (navigator.share) {
+    try { await navigator.share({ text, title: el.fTitel.value.trim() || 'Tedu' }); }
+    catch (e) { if (e.name !== 'AbortError') window.open(waLink(text), '_blank', 'noopener'); }
+    return;
+  }
+  window.open(waLink(text), '_blank', 'noopener');
+});
+
+el.kopieren.addEventListener('click', async () => {
+  const text = el.begleittext.value;
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+    el.begleittext.select();
+    try { ok = document.execCommand('copy'); } catch (e2) {}
+  }
+  zeigeMeldung(ok ? 'Text kopiert.' : 'Kopieren hat nicht geklappt – bitte den Text oben markieren und kopieren.', ok ? 'ok' : 'fehler', el.teilenMeldung);
+});
+
+el.begleittext.addEventListener('input', () => { zustand.begleittextGeaendert = true; });
+
+/* =====================================================================
+   Ereignisse & Start
+   ===================================================================== */
+
 el.form.addEventListener('submit', (ev) => {
   ev.preventDefault();
   const link = normalisiereLink(el.link.value);
@@ -439,24 +1232,77 @@ el.abbrechen.addEventListener('click', () => { if (laufenderAbruf) laufenderAbru
 
 el.datei.addEventListener('change', () => {
   const f = el.datei.files && el.datei.files[0];
-  el.datei.value = ''; // gleiche Datei erneut wählbar
+  el.datei.value = '';
   ladeVonDatei(f);
 });
 el.dateiKnopf.addEventListener('keydown', (ev) => {
   if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); el.datei.click(); }
 });
 
+el.aktualisieren.addEventListener('click', () => {
+  if (!zustand.begleittextGeaendert) setzeBegleittext();
+  erzeugeKarten();
+});
+el.kiKnopf.addEventListener('click', () => kiZusammenfassung());
+
+el.alle.addEventListener('click', () => { zustand.karten.forEach((k) => zustand.auswahl.add(k.id)); zeigeKarten(); });
+el.keine.addEventListener('click', () => { zustand.auswahl.clear(); zeigeKarten(); });
+
 el.proxy.value = Einstellungen.lesen('proxy');
 el.proxy.addEventListener('change', () => {
   el.proxy.value = el.proxy.value.trim();
   Einstellungen.schreiben('proxy', el.proxy.value);
 });
+el.apiKey.value = Einstellungen.lesen('apikey');
+el.apiKey.addEventListener('change', () => {
+  el.apiKey.value = el.apiKey.value.trim();
+  Einstellungen.schreiben('apikey', el.apiKey.value);
+  aktualisiereKiKnopf();
+});
 
-/* ---------- Aufruf per ?url=… ---------- */
-(function autoStart() {
-  let param = null;
-  try { param = new URLSearchParams(location.search).get('url'); } catch (e) {}
-  const link = normalisiereLink(param);
+/* Service Worker (für das Android-Teilen-Ziel) */
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  navigator.serviceWorker.register('./sw.js').catch((e) => console.warn('Service Worker:', e));
+}
+
+/* Von Android geteilte Inhalte abholen (siehe sw.js) */
+async function holeGeteiltes() {
+  if (!('caches' in window)) return;
+  try {
+    const cache = await caches.open('pv-shared');
+    const pdfAntwort = await cache.match('./shared-pdf');
+    const textAntwort = await cache.match('./shared-text');
+    const info = textAntwort ? await textAntwort.json().catch(() => ({})) : {};
+    const pdfBlob = pdfAntwort ? await pdfAntwort.blob() : null;
+    const name = pdfAntwort ? decodeURIComponent(pdfAntwort.headers.get('x-dateiname') || '') || 'geteilt.pdf' : '';
+    await cache.delete('./shared-pdf');
+    await cache.delete('./shared-text');
+    const link = normalisiereLink(
+      info.url || ((`${info.text || ''} ${info.title || ''}`).match(/https?:\/\/\S+/) || [])[0] || '');
+    if (pdfBlob) {
+      if (link) el.link.value = link;
+      await ladeVonDatei(new File([pdfBlob], name, { type: 'application/pdf' }), link || '');
+    } else if (link) {
+      el.link.value = link;
+      await ladeVonLink(link);
+    } else {
+      zeigeMeldung('Es wurde nichts Verwertbares geteilt. Bitte ein PDF oder einen Link teilen.');
+    }
+  } catch (e) {
+    console.warn(e);
+    zeigeMeldung('Das geteilte PDF konnte nicht übernommen werden.');
+  }
+}
+
+(async function start() {
+  let params;
+  try { params = new URLSearchParams(location.search); } catch (e) { params = new URLSearchParams(); }
+  if (params.get('shared') === '1') {
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    await holeGeteiltes();
+    return;
+  }
+  const link = normalisiereLink(params.get('url'));
   if (link) {
     el.link.value = link;
     ladeVonLink(link);
