@@ -1,5 +1,557 @@
 {
- "aktualisiert": null,
+ "aktualisiert": "2026-12-12T12:46:27.739Z",
  "quelle": "https://tec-edu.net/tedu/",
- "ausgaben": []
+ "ausgaben": [
+  {
+   "slug": "ausgabe-12-2-2026",
+   "url": "https://tec-edu.net/tedu/ausgabe-12-2-2026/",
+   "titel": "Ausgabe 12 (2/2026)",
+   "artikel": [
+    {
+     "titel": "Vom Paper zum Reel: KI-gestützte, belegbare Wissenschaftskommunikation mit Tech Education Insights",
+     "autoren": "Nepper, H. H.",
+     "jahr": "2026b",
+     "pdf": "https://tec-edu.net/site/assets/files/1267/tedu_26_1_nepperhh.pdf"
+    },
+    {
+     "titel": "Entwicklung und erste Erprobung einer Strukturierungshilfe zur Erstellung von Ersatzschaltplänen in der Ausbildung von Techniklehrkräften",
+     "autoren": "Esau, T., & Fletcher, S.",
+     "jahr": "2026",
+     "pdf": "https://tec-edu.net/site/assets/files/1267/tedu_26_1_esaut-fletchers.pdf"
+    },
+    {
+     "titel": "Vom Erproben zum Konstruieren: Trennverfahren an Kunststoffen als Grundlage technischer Handlungskompetenz",
+     "autoren": "Wolf, F.",
+     "jahr": "2026",
+     "pdf": "https://tec-edu.net/site/assets/files/1267/tedu_26_1_wolff.pdf"
+    },
+    {
+     "titel": "Von der Makernacht in die Schulpraxis: Perspektiven angehender Lehrkräfte auf Maker Education und ihre Umsetzung im schulischen Kontext",
+     "autoren": "Schweppe, I.",
+     "jahr": "2026",
+     "pdf": "https://tec-edu.net/site/assets/files/1267/tedu_26_1_schweppei.pdf"
+    },
+    {
+     "titel": "Assistive Hilfsgerüste im Technikunterricht: Exemplarische Darstellung am Schleifprozess",
+     "autoren": "Buck, L.",
+     "jahr": "2026",
+     "pdf": "https://tec-edu.net/site/assets/files/1267/tedu_26_1_buckl.pdf"
+    },
+    {
+     "titel": "Interview mit Alexander Kirmse: Das neu gegründete MINT-Exzellenzgymnasium Baden-Württemberg",
+     "autoren": "Nepper, H. H.",
+     "jahr": "2026a",
+     "pdf": "https://tec-edu.net/site/assets/files/1267/tedu_26_1_kirmsea.pdf"
+    },
+    {
+     "titel": "Das Stickman Fight Game: Ein Seilzugspiel aus Holz und Acrylglas",
+     "autoren": "Kopper, J.",
+     "jahr": "2026",
+     "pdf": "https://tec-edu.net/site/assets/files/1267/tedu_26_1_kopperj.pdf"
+    },
+    {
+     "titel": "Smart-Home Schreibtischlampe: Ein alltagsnahes Mikrocontrollerprojekt",
+     "autoren": "Kuhn, L.",
+     "jahr": "2026",
+     "pdf": "https://tec-edu.net/site/assets/files/1267/tedu_26_1_kuhnl.pdf"
+    }
+   ]
+  },
+  {
+   "slug": "ausgabe-11-1-2026",
+   "url": "https://tec-edu.net/tedu/ausgabe-11-1-2026/",
+   "titel": "Ausgabe 11 (1/2026)",
+   "artikel": [
+    {
+     "titel": "Konzeption und Umsetzung eines EduCaches",
+     "autoren": "Goerke, J., Letzner, M. & Lang, M.",
+     "jahr": "2026",
+     "pdf": "https://tec-edu.net/site/assets/files/1260/tedu_26_1_goerkej-letznerm-langm.pdf"
+    },
+    {
+     "titel": "Räumliches Denken sichtbar machen",
+     "autoren": "Wolf, F.",
+     "jahr": "2026",
+     "pdf": "https://tec-edu.net/site/assets/files/1260/tedu_26_1_wolff.pdf"
+    },
+    {
+     "titel": "Ein praktisches Umsetzungsbeispiel für Schüler*innen-Feedback",
+     "autoren": "Schäfer, P., Feifel, S. & van Waveren, L.",
+     "jahr": "2026",
+     "pdf": "https://tec-edu.net/site/assets/files/1260/tedu_26_1_schaeferp-feifels-vanwaverenl.pdf"
+    },
+    {
+     "titel": "Smart-Terrarium",
+     "autoren": "Kopp, S. & Martens, R.",
+     "jahr": "2026",
+     "pdf": "https://tec-edu.net/site/assets/files/1260/tedu_26_1_kopps-martensr.pdf"
+    },
+    {
+     "titel": "3D-Gedruckte Hilfsmittel",
+     "autoren": "Brandstetter, L.",
+     "jahr": "2026",
+     "pdf": "https://tec-edu.net/site/assets/files/1260/tedu_26_1_brendstetterl.pdf"
+    },
+    {
+     "titel": "Die MMAGI-Oase",
+     "autoren": "Arnold, M.",
+     "jahr": "2026",
+     "pdf": "https://tec-edu.net/site/assets/files/1260/tedu_26_1_arnoldm.pdf"
+    }
+   ]
+  },
+  {
+   "slug": "ausgabe-910-2-2025",
+   "url": "https://tec-edu.net/tedu/ausgabe-910-2-2025/",
+   "titel": "Ausgabe 9/10 (2/2025)",
+   "artikel": [
+    {
+     "titel": "Vorurteile erkennen und vermeiden. (Re-)Produktion von Stereotypen aufgrund eines ersten visuellen Eindrucks bei zukünftigen Grundschullehrkräften des technikbezogenen Sachunterrichts",
+     "autoren": "Nepper, H. H.",
+     "jahr": "2025",
+     "pdf": "https://tec-edu.net/site/assets/files/1248/25_2_nepper.pdf"
+    },
+    {
+     "titel": "Lernen zwischen Wasserrad und iPad. Digitale Lernprodukte in der Techniklehrer*innenbildung",
+     "autoren": "Alijani, A., Göser, S. R. & Wolf, F.",
+     "jahr": "2025",
+     "pdf": "https://tec-edu.net/site/assets/files/1248/25_2_alijani.pdf"
+    },
+    {
+     "titel": "Reperaturkultur für alle. Bücherreparatur an einer Förderschule",
+     "autoren": "Malkowski, S., Penning, I. & Radke, E.",
+     "jahr": "2025",
+     "pdf": "https://tec-edu.net/site/assets/files/1248/25_2_penning.pdf"
+    },
+    {
+     "titel": "Strom als Unterrichtsthema der Grundschule. Präkonzepte von Viertklässlern und geeignete Interventionsmaßnahme",
+     "autoren": "Appenzeller, S.",
+     "jahr": "2025",
+     "pdf": "https://tec-edu.net/site/assets/files/1248/25_2_appenzeller.pdf"
+    },
+    {
+     "titel": "Nachhaltiges Gestalten mit Alltagsmaterialien. Upcycling als Bildungserlebnis. Vier Mini-Upycling- Projekte für einen großen BNE-Praxiseinblick",
+     "autoren": "Lang, H.",
+     "jahr": "2025",
+     "pdf": "https://tec-edu.net/site/assets/files/1248/25_2_lang.pdf"
+    },
+    {
+     "titel": "Stecken statt Verkabeln. Modulare Lernplattformen mit dem Mikrocontroller ESP22 für Schule und Maker-Education",
+     "autoren": "Hummel, M.",
+     "jahr": "2025",
+     "pdf": "https://tec-edu.net/site/assets/files/1248/25_2_hummel.pdf"
+    },
+    {
+     "titel": "Kraft sichtbar machen. Ein hydraulischer Greifarm für den Technikunterricht",
+     "autoren": "Sannwald, N.",
+     "jahr": "2025",
+     "pdf": "https://tec-edu.net/site/assets/files/1248/25_2_sannwald.pdf"
+    }
+   ]
+  },
+  {
+   "slug": "ausgabe-9-1-2025",
+   "url": "https://tec-edu.net/tedu/ausgabe-9-1-2025/",
+   "titel": "Ausgabe 9 (1/2025)",
+   "artikel": []
+  },
+  {
+   "slug": "ausgabe-8-2-2024",
+   "url": "https://tec-edu.net/tedu/ausgabe-8-2-2024/",
+   "titel": "Ausgabe 8 (2/2024)",
+   "artikel": [
+    {
+     "titel": "Konzepte einer MINT-Didaktik. Fachdidaktische Analyse und Versuch einer Synthese: Teil II: Versuch einer Synthese",
+     "autoren": "Suhr, D.",
+     "jahr": "2024",
+     "pdf": "https://tec-edu.net/site/assets/files/1208/tedu_24_2_suhrd.pdf"
+    },
+    {
+     "titel": "Mit Vorrichtungen differenziert Unterricht fördern",
+     "autoren": "Heinevetter, R. & Penning, I.",
+     "jahr": "2024",
+     "pdf": "https://tec-edu.net/site/assets/files/1208/tedu_24_2_heinevetterr_penningi.pdf"
+    },
+    {
+     "titel": "Die Batterie hat keinen Saft mehr. Lernendenvorstellungen innerhalb der Elektrotechnik",
+     "autoren": "Wolf, F. & Nepper, H. H.",
+     "jahr": "2024",
+     "pdf": "https://tec-edu.net/site/assets/files/1208/tedu_24_2_wolff_nepperhh.pdf"
+    },
+    {
+     "titel": "Mikrocontroller-Arbeitsbretter. Konzeption und Fertigung eines Lagerungssystems",
+     "autoren": "Scharpf, D. & Weiler, D.",
+     "jahr": "2024",
+     "pdf": "https://tec-edu.net/site/assets/files/1208/tedu_24_2_scharpfd_weilerd.pdf"
+    },
+    {
+     "titel": "Generative KI. Erstellung von digitalen Sicherheitseinweisungen und Gefährdungsbeurteilungen im naturwissenschaftlich-technischen Lehramtsstudium",
+     "autoren": "Jank, E., Nepper, H. H. & Winkelmann, J.",
+     "jahr": "2024",
+     "pdf": "https://tec-edu.net/site/assets/files/1208/tedu_24_2_janke_nepperhh_winkelmannj.pdf"
+    },
+    {
+     "titel": "Neue Fachliteratur. Technik handwerklich und digital erleben",
+     "autoren": "Ruch, A.",
+     "jahr": "2024",
+     "pdf": "https://tec-edu.net/site/assets/files/1208/tedu_24_2_fachlit.pdf"
+    },
+    {
+     "titel": "Herstellung eines Schraubendreher-Sets mit ergonomischen Griffen aus Kunststoff",
+     "autoren": "Krum, F.",
+     "jahr": "2024",
+     "pdf": "https://tec-edu.net/site/assets/files/1208/tedu_24_2_krumf.pdf"
+    },
+    {
+     "titel": "Fertigung einer Spielküche für den öffentlichen Raum. Analyse eigenständiger Konstruktions- und Fertigungsprozesse von Grundschülerinnen und Grundschülern",
+     "autoren": "Baier, S.",
+     "jahr": "2024",
+     "pdf": "https://tec-edu.net/site/assets/files/1208/tedu_24_2_baiers.pdf"
+    }
+   ]
+  },
+  {
+   "slug": "ausgabe-7-1-2024",
+   "url": "https://tec-edu.net/tedu/ausgabe-7-1-2024/",
+   "titel": "Ausgabe 7 (1/2024)",
+   "artikel": [
+    {
+     "titel": "Konzepte einer MINT-Didaktik",
+     "autoren": "Suhr, D.",
+     "jahr": "2024",
+     "pdf": "https://tec-edu.net/site/assets/files/1179/tedu_24_1_suhrd-1.pdf"
+    },
+    {
+     "titel": "Soziale Roboter im Technikunterricht",
+     "autoren": "Csosch, F.",
+     "jahr": "2024",
+     "pdf": "https://tec-edu.net/site/assets/files/1179/tedu_24_1_csoschf-1.pdf"
+    },
+    {
+     "titel": "KI-generierte pädagogische Agenten",
+     "autoren": "Wohlfrom, K.",
+     "jahr": "2024",
+     "pdf": "https://tec-edu.net/site/assets/files/1179/tedu_24_1_wohlfromk-1.pdf"
+    },
+    {
+     "titel": "Ein unterrichtstaugliches 3D-Druckgehäuse",
+     "autoren": "Fuchs, M.",
+     "jahr": "2024",
+     "pdf": "https://tec-edu.net/site/assets/files/1179/tedu_24_1_fuchsm-1.pdf"
+    },
+    {
+     "titel": "ArduWood-IllumiSphere",
+     "autoren": "Beckenbauer, D.",
+     "jahr": "2024",
+     "pdf": "https://tec-edu.net/site/assets/files/1179/tedu_24_1_beckenbauerd-1.pdf"
+    },
+    {
+     "titel": "Smarter Blumentopf",
+     "autoren": "Hummel, M.",
+     "jahr": "2024",
+     "pdf": "https://tec-edu.net/site/assets/files/1179/tedu_24_1_hummelm-1.pdf"
+    },
+    {
+     "titel": "Fertigung eines Nistkastens in der Grundschule",
+     "autoren": "Baier, S., Bareis, L., Mayer, L. & Pfeifer, J.",
+     "jahr": "2024",
+     "pdf": "https://tec-edu.net/site/assets/files/1179/tedu_24_1_bareiss_etal.pdf"
+    }
+   ]
+  },
+  {
+   "slug": "ausgabe-6-2-2023",
+   "url": "https://tec-edu.net/tedu/ausgabe-6-2-2023/",
+   "titel": "Ausgabe 6 (2/2023)",
+   "artikel": [
+    {
+     "titel": "Präkonzepte zum Kohlekraftwerk. Schüler*innenvorstellungen zu ausgewählten Grundlagen der Energieversorgung am Beispiel des Kohlekraftwerks – eine Replikationsstudie",
+     "autoren": "Heyden, N.",
+     "jahr": "2023",
+     "pdf": "https://tec-edu.net/site/assets/files/1160/tedu_23_2_heyden.pdf"
+    },
+    {
+     "titel": "Das KI-Meta-Modell. Handlungsleitende Strukturen für den Umgang mit künstlicher Intelligenz im Bildungsbereich",
+     "autoren": "Autenrieth, D. & Nickel, S.",
+     "jahr": "2023",
+     "pdf": "https://tec-edu.net/site/assets/files/1160/tedu_23_2_autenrieth-nickl.pdf"
+    },
+    {
+     "titel": "Leistungsbewertung im naturwissenschaftlich-technischen Sachunterricht der Grundschule. Eine Untersuchung der Leistungsbewertung technischer Artefakte deutschstämmiger und immigrierter Schülerinnen und Schüler",
+     "autoren": "Schüssler-Hanenberg, S.",
+     "jahr": "2023",
+     "pdf": "https://tec-edu.net/site/assets/files/1160/tedu_23_2_schuessler-hanenberg.pdf"
+    },
+    {
+     "titel": "Fertigung von Ringen im Technikunterricht. Voraussetzungen, Arbeitsablauf und Umsetzungsideen",
+     "autoren": "Haußmann, Y.",
+     "jahr": "2023",
+     "pdf": "https://tec-edu.net/site/assets/files/1160/tedu_23_2_haussmann.pdf"
+    },
+    {
+     "titel": "Schachbrett für Menschen mit einer Sehbehinderung. Fertigung im Technikunterricht und Anwendung",
+     "autoren": "Günther, N.",
+     "jahr": "2023",
+     "pdf": "https://tec-edu.net/site/assets/files/1160/tedu_23_2_guenther.pdf"
+    },
+    {
+     "titel": "Ein Bürolocher aus dem 3D-Drucker. Umsetzungsbeispiel mit Anleitung",
+     "autoren": "Göser, S. R.",
+     "jahr": "2023",
+     "pdf": "https://tec-edu.net/site/assets/files/1160/tedu_23_2_goeser.pdf"
+    },
+    {
+     "titel": "Umwelt- und Nachhaltigkeitsaspekte im Technikunterricht. Analyse zur Vermittlung mit Umsetzungsbeispiel",
+     "autoren": "Csosch, F.",
+     "jahr": "2023",
+     "pdf": "https://tec-edu.net/site/assets/files/1160/tedu_23_2_csosch.pdf"
+    },
+    {
+     "titel": "Neue Fachliteratur. Philosophieren im Textilen und Technischen Gestalten (Autorin: Laura Mercolli Rosenberger; hep Verlag)",
+     "autoren": "Ruch, A.",
+     "jahr": "2023",
+     "pdf": "https://tec-edu.net/site/assets/files/1160/tedu_23_2_ruch.pdf"
+    }
+   ]
+  },
+  {
+   "slug": "ausgabe-5-1-2023",
+   "url": "https://tec-edu.net/tedu/ausgabe-5-1-2023/",
+   "titel": "Ausgabe 5 (1/2023)",
+   "artikel": [
+    {
+     "titel": "ChatGPT. Implikationen für den Technikunterricht",
+     "autoren": "Nepper, H. H. & Ruch, A.",
+     "jahr": "2023",
+     "pdf": "https://tec-edu.net/site/assets/files/1140/tedu_23_1_nepper_ruch-1.pdf"
+    },
+    {
+     "titel": "Der Werkraum. Analyse einer Lernumgebung",
+     "autoren": "Finkbeiner, T. & Bitterer, A.",
+     "jahr": "2023",
+     "pdf": "https://tec-edu.net/site/assets/files/1140/tedu_23_1_finkbeiner_bitterer-1.pdf"
+    },
+    {
+     "titel": "Virtuelle Welten gestalten. Die CoSpace App im Kontext aktiver Medienarbeit und STE(A)M Education",
+     "autoren": "Autenrieth, N.",
+     "jahr": "2023",
+     "pdf": "https://tec-edu.net/site/assets/files/1140/tedu_23_1_autenrieth-1.pdf"
+    },
+    {
+     "titel": "Der Seifenblasenautomat. Eine Fertigungsanleitung für ein vielseitiges Werkstück",
+     "autoren": "Beckenbauer, D.",
+     "jahr": "2023",
+     "pdf": "https://tec-edu.net/site/assets/files/1140/tedu_23_1_beckenbauer-1.pdf"
+    },
+    {
+     "titel": "Der Theodolit. Ein Winkelmessinstrument als Fertigungsaufgabe für den Technikunterricht",
+     "autoren": "Klat, H.",
+     "jahr": "2023",
+     "pdf": "https://tec-edu.net/site/assets/files/1140/tedu_23_1_klat-1.pdf"
+    },
+    {
+     "titel": "Neue Fachliteratur. Wirtschaft-Arbeit-Technik. Sonderpädagogischer Schwerpunkt Geistige Entwicklung (Penning, I.)",
+     "autoren": "Nepper, H. H.",
+     "jahr": "2023",
+     "pdf": "https://tec-edu.net/site/assets/files/1140/tedu_23_1_nepper-1.pdf"
+    },
+    {
+     "titel": "Eine Aquaponikanlage. Fertigungsanleitung für den technikbezogenen Unterricht",
+     "autoren": "Blumer, J.-T.",
+     "jahr": "2023",
+     "pdf": "https://tec-edu.net/site/assets/files/1140/tedu_23_1_blumer-1.pdf"
+    }
+   ]
+  },
+  {
+   "slug": "ausgabe-4-2-2022",
+   "url": "https://tec-edu.net/tedu/ausgabe-4-2-2022/",
+   "titel": "Ausgabe 4 (2/2022)",
+   "artikel": [
+    {
+     "titel": "Unterrichtsvignetten in der technikdidaktischen Lehramtsausbildung",
+     "autoren": "Wohlfrom, K.",
+     "jahr": "2022",
+     "pdf": "https://tec-edu.net/site/assets/files/1124/tedu_22_2_wohlfrom.pdf"
+    },
+    {
+     "titel": "AR zur Unterstützung des selbstgesteuerten Lernens in der praktischen Techniklehrkräfteausbildung",
+     "autoren": "Wiemer, T. & Rothe, M.",
+     "jahr": "2022",
+     "pdf": "https://tec-edu.net/site/assets/files/1124/tedu_22_2_wiemerrothe.pdf"
+    },
+    {
+     "titel": "Das Lerntagebuch im Technikunterricht",
+     "autoren": "Wolf, F.",
+     "jahr": "2022",
+     "pdf": "https://tec-edu.net/site/assets/files/1124/tedu_22_2_wolf.pdf"
+    },
+    {
+     "titel": "Interessenserkundung Technik",
+     "autoren": "Köngeter, J.",
+     "jahr": "2022",
+     "pdf": "https://tec-edu.net/site/assets/files/1124/tedu_22_2_kongeter.pdf"
+    },
+    {
+     "titel": "Interview mit Dr. P. Rösner und S. Meier",
+     "autoren": "tedu",
+     "jahr": "2022",
+     "pdf": "https://tec-edu.net/site/assets/files/1124/tedu_22_2_rosnermeier.pdf"
+    },
+    {
+     "titel": "Fertigung und Einsatz einer mobilen Kugelbahn",
+     "autoren": "Auwärter, P.",
+     "jahr": "2022",
+     "pdf": "https://tec-edu.net/site/assets/files/1124/tedu_22_2_auwarter.pdf"
+    }
+   ]
+  },
+  {
+   "slug": "ausgabe-3-1-2022",
+   "url": "https://tec-edu.net/tedu/ausgabe-3-1-2022/",
+   "titel": "Ausgabe 3 (1/2022)",
+   "artikel": [
+    {
+     "titel": "Serious Games im Technikunterricht - lernwirksam oder nur Spielerei? technik-education (tedu). Fachzeitschrift für Unterrichtspraxis und Unterrichtsforschung im allgemeinbildenden Technikunterricht, 2(1), 3-10",
+     "autoren": "Perlwitz, P., Stemmann, J. & Chaari, A.",
+     "jahr": "2022",
+     "pdf": "https://tec-edu.net/site/assets/files/1116/tedu_1_2022_perlwitzp_etal.pdf"
+    },
+    {
+     "titel": "Die Behandlung von NC-Code im Technikunterricht. Grundlagen der Programmierung und Umsetzungsmöglichkeiten",
+     "autoren": "Ruch, A. & Nepper, H. H.",
+     "jahr": "2022",
+     "pdf": "https://tec-edu.net/site/assets/files/1116/tedu1_2022_rucha_nepperhh.pdf"
+    },
+    {
+     "titel": "Fertigung eines Getränkespenders. Umsetzung mit einer Transistor-Darlington Zeitschaltung",
+     "autoren": "Funk, F.",
+     "jahr": "2022",
+     "pdf": "https://tec-edu.net/site/assets/files/1116/tedu_1_2022_funkf.pdf"
+    },
+    {
+     "titel": "Interview mit Dr. Dierk Suhr. Schule und Zukunft - Pädagogik trifft Raum",
+     "autoren": "tedu",
+     "jahr": "2022",
+     "pdf": "https://tec-edu.net/site/assets/files/1116/tedu_1_2022_interview_suhrd.pdf"
+    },
+    {
+     "titel": "17. VDE Technikpreis des VDE Rhein-Ruhr. Kurzvorstellung der besten Arbeiten",
+     "autoren": "Trimborn, K.",
+     "jahr": "2022",
+     "pdf": "https://tec-edu.net/site/assets/files/1116/tedu_1_2022_trimbornk.pdf"
+    }
+   ]
+  },
+  {
+   "slug": "ausgabe-2-2-2021",
+   "url": "https://tec-edu.net/tedu/ausgabe-2-2-2021/",
+   "titel": "Ausgabe 2 (2/2021)",
+   "artikel": [
+    {
+     "titel": "Grußwort der Herausgeber",
+     "autoren": "Nepper, H. H., Ruch, A. & Windelband, L.",
+     "jahr": "2021",
+     "pdf": "https://tec-edu.net/site/assets/files/1103/2021_2_vorwort.pdf"
+    },
+    {
+     "titel": "Bildung für nachhaltige Entwicklung im technischen und textilen Gestalten",
+     "autoren": "Ryser, S.",
+     "jahr": "2021",
+     "pdf": "https://tec-edu.net/site/assets/files/1103/2021_2_ryser.pdf"
+    },
+    {
+     "titel": "Comicvignetten als fallbasierte Methode zur Sensibilisierung von Lehrkräften",
+     "autoren": "Ostertag, J.",
+     "jahr": "2021",
+     "pdf": "https://tec-edu.net/site/assets/files/1103/2021_2_ostertag.pdf"
+    },
+    {
+     "titel": "Technik im Bereich Sonderpädagogik. Fachzeitschrift für Unterrichtspraxis und Unterrichtsforschung im allgemeinbildenden Technikunterricht, 1(2), 21-22",
+     "autoren": "tedu",
+     "jahr": "2021",
+     "pdf": "https://tec-edu.net/site/assets/files/1103/2021_2_schaubrenner.pdf"
+    },
+    {
+     "titel": "Learning by Making",
+     "autoren": "Dressnandt, S. & Ginthum, S.",
+     "jahr": "2021",
+     "pdf": "https://tec-edu.net/site/assets/files/1103/2021_2_dressnandt_ginthum.pdf"
+    },
+    {
+     "titel": "Alternativen zum gekauften Bausatz",
+     "autoren": "Lohse, T.",
+     "jahr": "2021",
+     "pdf": "https://tec-edu.net/site/assets/files/1103/2021_2_lohse.pdf"
+    },
+    {
+     "titel": "Ein Trinkwasserspender für das Klassenzimmer",
+     "autoren": "Benz, S.",
+     "jahr": "2021",
+     "pdf": "https://tec-edu.net/site/assets/files/1103/2021_2_benz.pdf"
+    },
+    {
+     "titel": "Die App Blynk",
+     "autoren": "Groß, H.",
+     "jahr": "2021",
+     "pdf": "https://tec-edu.net/site/assets/files/1103/2021_2_gross.pdf"
+    }
+   ]
+  },
+  {
+   "slug": "erste-ausgabe",
+   "url": "https://tec-edu.net/tedu/erste-ausgabe/",
+   "titel": "Ausgabe 1",
+   "artikel": [
+    {
+     "titel": "Grußwort der Herausgeber",
+     "autoren": "Nepper, H. H., Ruch, A. & Windelband, L.",
+     "jahr": "2021",
+     "pdf": "https://tec-edu.net/site/assets/files/1033/2021_1_nepperhh_rucha_windelbandl.pdf"
+    },
+    {
+     "titel": "Herstellung des Spiels Solitaire unter Einsatz von differenzierten Hilfsangeboten",
+     "autoren": "Knoll, J. & Baumhakl, T.",
+     "jahr": "2021",
+     "pdf": "https://tec-edu.net/site/assets/files/1033/2021_1_knollj_baumhaklt.pdf"
+    },
+    {
+     "titel": "Förderung von diversitätsorientierter Lehre und Lehramtsausbildung in Physik und Technik",
+     "autoren": "Krebs, A.-K. & Ihringer S.",
+     "jahr": "2021",
+     "pdf": "https://tec-edu.net/site/assets/files/1033/2021_1_krebsak_ihringers-1.pdf"
+    },
+    {
+     "titel": "Interview mit Klaus Trimborn",
+     "autoren": "tedu",
+     "jahr": "2021",
+     "pdf": "https://tec-edu.net/site/assets/files/1033/2021_1_trimbornk.pdf"
+    },
+    {
+     "titel": "Raumluftreiniger für unter 200€",
+     "autoren": "Rentschler, H.-S. & Eßwein, A.",
+     "jahr": "2021",
+     "pdf": "https://tec-edu.net/site/assets/files/1033/2021_1_rentschlerh-s_essweina.pdf"
+    },
+    {
+     "titel": "Vom Problem zur Saftmischanlage",
+     "autoren": "Kern, F.",
+     "jahr": "2021",
+     "pdf": "https://tec-edu.net/site/assets/files/1033/2021_1_kernf.pdf"
+    },
+    {
+     "titel": "Der Micro:bit für den Technikunterricht",
+     "autoren": "Ruch, A.",
+     "jahr": "2021",
+     "pdf": "https://tec-edu.net/site/assets/files/1033/2021_1_rucha_1.pdf"
+    },
+    {
+     "titel": "Neue Fachliteratur",
+     "autoren": "Ruch, A.",
+     "jahr": "2021",
+     "pdf": "https://tec-edu.net/site/assets/files/1033/2021_1_rucha_2.pdf"
+    }
+   ]
+  }
+ ]
 }
