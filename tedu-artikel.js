@@ -44,10 +44,7 @@
     if (slug === 'erste-ausgabe') return 'Ausgabe 1';
     const m = /^ausgabe-(\d+)-(\d)-(\d{4})$/.exec(slug);
     if (!m) return slug.replace(/-/g, ' ');
-    // "910" steht für das Doppelheft 9/10
-    const nr = m[1].length === 3 && +m[1].slice(1) === +m[1][0] + 1 ? `${m[1][0]}/${m[1].slice(1)}`
-      : m[1].length === 4 ? `${m[1].slice(0, 2)}/${m[1].slice(2)}` : m[1];
-    return `Ausgabe ${nr} (${m[2]}/${m[3]})`;
+    return `Ausgabe ${m[1]} (${m[2]}/${m[3]})`; // Notlösung – der Linktext ist verlässlicher
   }
 
   /** Übersichtsseite → Liste der Ausgaben (neueste zuerst, in Seitenreihenfolge). */
@@ -61,11 +58,16 @@
       if (!/^ausgabe-|^erste-ausgabe$/.test(slug)) continue;
       const url = `https://tec-edu.net/tedu/${slug}/`;
       if (!gesehen.has(slug)) {
-        const a = { slug, url, titel: ausgabeTitelAusSlug(slug) };
+        const a = { slug, url, titel: ausgabeTitelAusSlug(slug), _ausText: false };
         gesehen.set(slug, a);
         ausgaben.push(a);
       }
+      // Linktext wie "Ausgabe 10, 2|2025" bevorzugen (der Slug ist nicht immer eindeutig, z. B. "ausgabe-910-2-2025")
+      const a = gesehen.get(slug);
+      const t = /^Ausgabe\s+(\d+(?:\s*\/\s*\d+)?)\s*[,–-]?\s*(\d)\s*[|/]\s*(\d{4})$/i.exec(l.text);
+      if (t && !a._ausText) { a.titel = `Ausgabe ${t[1].replace(/\s+/g, '')} (${t[2]}/${t[3]})`; a._ausText = true; }
     }
+    ausgaben.forEach((a) => delete a._ausText);
     return ausgaben;
   }
 
