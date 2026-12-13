@@ -677,60 +677,134 @@ function itemsZuText(items) {
   return s;
 }
 
-async function analysiereSeite1(pdf) {
-  const seite = await pdf.getPage(1);
-  const tc = await seite.getTextContent();
-  const items = tc.items.filter((it) => it.str && it.str.trim() && it.transform);
-  // Gruppen nach Schriftgröße; Fließtext = Größe mit den meisten Zeichen
-  const gruppen = new Map();
+/* ---------- Titelerkennung ----------
+   Reihenfolge: Artikelliste (bekannter Link/Dateiname) → größte Überschrift auf den
+   ersten Seiten (Heft-Deckblatt, Inhaltsverzeichnis und Grußwort werden übersprungen)
+   → PDF-Metadaten (nur wenn nicht generisch) → Dateiname. */
+
+const GENERISCHE_UEBERSCHRIFT = /^(inhalt|inhaltsverzeichnis|contents|editorial|impressum|vorwort|grusswort\b.*|gruswort\b.*|.*\bjahrgang\b.*|(heft|ausgabe|nr\.?|no\.?)\s*\d.*|fachzeitschrift\b.*)$/i;
+
+function buchstabenZahl(s) { return (String(s).match(/\p{L}/gu) || []).length; }
+
+function istGenerischeUeberschrift(text) {
+  const t = String(text || '').trim().replace(/ß/g, 'ss');
+  return buchstabenZahl(t) < 8 || GENERISCHE_UEBERSCHRIFT.test(t);
+}
+
+/** Zeilen (gleiche Schriftgröße, gleiche Höhe) zu Blöcken zusammenfassen. */
+function ueberschriftBloecke(items) {
+  const zeilen = [];
   for (const it of items) {
-    const g = schriftGroesse(it);
-    if (!gruppen.has(g)) gruppen.set(g, []);
-    gruppen.get(g).push(it);
+    const g = schriftGroesse(it), y = it.transform[5], x = it.transform[4];
+    let z = zeilen.find((z) => z.g === g && Math.abs(z.y - y) < g * 0.4);
+    if (!z) { z = { g, y, teile: [] }; zeilen.push(z); }
+    z.teile.push({ x, s: it.str });
   }
-  let koerper = 0, koerperZeichen = -1;
-  for (const [g, liste] of gruppen) {
-    const n = liste.reduce((a, it) => a + it.str.length, 0);
-    if (n > koerperZeichen) { koerperZeichen = n; koerper = g; }
+  for (const z of zeilen) {
+    z.teile.sort((a, b) => a.x - b.x);
+    z.text = z.teile.map((t) => t.s).join(' ').replace(/\s+/g, ' ').trim();
   }
-  const sortiert = [...gruppen.keys()].sort((a, b) => b - a);
-  let titel = '', untertitel = '', titelGroesse = 0;
-  // Größte Schrift mit genug Text (überspringt z. B. ein großes Logo-Wort)
-  for (const g of sortiert) {
-    const text = saeubern(itemsZuText(gruppen.get(g)));
-    if (text.replace(/\s/g, '').length >= 12 && (g > koerper || gruppen.size === 1)) { titel = text; titelGroesse = g; break; }
+  zeilen.sort((a, b) => b.y - a.y);                  // von oben nach unten
+  const bloecke = [];
+  for (const z of zeilen) {
+    const b = bloecke[bloecke.length - 1];
+    if (b && b.g === z.g && b.unten - z.y <= z.g * 1.8) { b.zeilen.push(z.text); b.unten = z.y; }
+    else bloecke.push({ g: z.g, oben: z.y, unten: z.y, zeilen: [z.text] });
   }
-  if (titel) {
-    for (const g of sortiert) {
-      if (g >= titelGroesse || g <= koerper * 1.1) continue;
-      const text = saeubern(itemsZuText(gruppen.get(g)));
-      if (text.length >= 12 && text.length <= 220) { untertitel = text; break; }
-    }
+  for (const b of bloecke) b.text = saeubern(b.zeilen.join('\n'));
+  return bloecke;
+}
+
+/** Sucht Titel und Untertitel auf einer Seite; leer, wenn die Seite keinen Artikelanfang zeigt. */
+function titelAufSeite(items) {
+  items = items.filter((it) => it.str && it.str.trim() && it.transform);
+  if (!items.length) return null;
+  const text = items.map((it) => it.str).join(' ');
+  // Inhaltsverzeichnis: Punktlinien oder Überschrift „Inhalt“
+  if ((text.match(/\.{6,}/g) || []).length >= 3 || items.some((it) => /^\s*inhalt(sverzeichnis)?\s*$/i.test(it.str))) return null;
+  // Fließtext = Schriftgröße mit den meisten Zeichen
+  const zeichen = new Map();
+  for (const it of items) { const g = schriftGroesse(it); zeichen.set(g, (zeichen.get(g) || 0) + it.str.length); }
+  let koerper = 0, max = -1;
+  for (const [g, n] of zeichen) if (n > max) { max = n; koerper = g; }
+  const bloecke = ueberschriftBloecke(items);
+  const nurTitel = zeichen.size === 1;                // Seite enthält nur eine Schriftgröße
+  const kandidaten = bloecke.filter((b) => (b.g >= koerper * 1.4 || nurTitel)
+    && !istGenerischeUeberschrift(b.text) && b.text.length <= 250);
+  if (!kandidaten.length) return null;
+  const titelBlock = kandidaten.reduce((a, b) => (b.g > a.g ? b : a));
+  // Untertitel: der Block direkt unter dem Titel, kleiner als der Titel, deutlich größer als Fließtext
+  let untertitel = '';
+  const i = bloecke.indexOf(titelBlock);
+  const naechster = bloecke[i + 1];
+  if (naechster && naechster.g < titelBlock.g && naechster.g >= Math.max(koerper * 1.35, titelBlock.g * 0.55)
+      && titelBlock.unten - naechster.oben <= titelBlock.g * 2.5
+      && !istGenerischeUeberschrift(naechster.text) && naechster.text.length <= 250) {
+    untertitel = naechster.text;
   }
-  return { titel, untertitel, text: itemsZuText(tc.items) };
+  return { titel: titelBlock.text, untertitel };
+}
+
+async function analysiereErsteSeiten(pdf, lauf) {
+  let text1 = '';
+  const bis = Math.min(6, pdf.numPages);
+  for (let nr = 1; nr <= bis; nr++) {
+    const tc = await (await pdf.getPage(nr)).getTextContent();
+    if (nr === 1) text1 = itemsZuText(tc.items);
+    if (veraltet(lauf)) return null;
+    const t = titelAufSeite(tc.items);
+    if (t) return { ...t, seite: nr, text: text1 };
+  }
+  return { titel: '', untertitel: '', seite: 0, text: text1 };
+}
+
+/** Metadaten-Titel, der nach Dateiname, Programm oder Platzhalter aussieht, zählt nicht. */
+function istGenerischerMetaTitel(t, dateiname) {
+  t = String(t || '').trim();
+  if (buchstabenZahl(t) < 8) return true;
+  if (/^(untitled|unbenannt|ohne titel|dokument\d*|document\d*)\b/i.test(t)) return true;
+  if (/^microsoft (word|powerpoint)|\.(indd|docx?|pdf|odt|tex|qxp|pptx?)$/i.test(t)) return true;
+  if (!/\s/.test(t) && /[_\d]/.test(t)) return true;            // z. B. tedu_26_1
+  const basis = (s) => normal(s).replace(/\.pdf$/, '').replace(/[^a-z0-9]+/g, '');
+  return !!dateiname && basis(t) === basis(dateiname);
+}
+
+/** Artikel aus der Artikelliste, der zum geladenen Link oder Dateinamen passt. */
+function artikelZumPdf(quelleUrl, dateiname, pdfText) {
+  if (typeof artikelDaten === 'undefined' || !artikelDaten || !artikelDaten.ausgaben) return null;
+  const alle = artikelDaten.ausgaben.flatMap((a) => a.artikel || []);
+  const ohneQuery = (u) => String(u || '').split(/[?#]/)[0].replace(/^http:/, 'https:');
+  if (quelleUrl) {
+    const t = alle.find((x) => ohneQuery(x.pdf) === ohneQuery(quelleUrl));
+    if (t) return t;
+  }
+  const name = dateiBasis(dateiname || dateinameAusLink(quelleUrl));
+  if (!name) return null;
+  const treffer = alle.filter((x) => dateiBasis(dateinameAusLink(x.pdf)) === name);
+  if (treffer.length <= 1) return treffer[0] || null;
+  // Gleicher Dateiname in mehreren Ausgaben: den Artikel nehmen, dessen Titel im PDF steht
+  const inhalt = normal(pdfText).replace(/\s+/g, ' ');
+  return treffer.find((x) => inhalt.includes(normal(x.titel.split(/:\s/)[0]).replace(/\s+/g, ' '))) || null;
+}
+
+function teileListenTitel(titel) {
+  const m = String(titel || '').match(/^(.{8,}?):\s+(.{8,})$/);
+  return m ? { titel: m[1].trim(), untertitel: m[2].trim() } : { titel: String(titel || '').trim(), untertitel: '' };
 }
 
 async function analysieren(lauf) {
   const pdf = zustand.pdf;
   el.inhalt.hidden = false;
   el.infoZeile.textContent = `${zustand.quelleUrl || zustand.dateiname} · ${pdf.numPages} Seiten · ${mb(zustand.groesse)}`;
-  zeigeMeldung('Analysiere Seite 1 …', 'info', el.analyseStatus);
+  zeigeMeldung('Suche den Titel …', 'info', el.analyseStatus);
   for (const f of [el.fTitel, el.fUntertitel, el.fZusammenfassung, el.fKernpunkte, el.fZitat]) f.value = '';
   el.feldZitat.hidden = true;
   aktualisiereKiKnopf();
 
-  // Titel: größte Schrift auf Seite 1, sonst Metadaten, sonst Dateiname
-  let s1 = { titel: '', untertitel: '', text: '' };
-  try { s1 = await analysiereSeite1(pdf); } catch (e) { console.warn(e); }
+  // Titel und Untertitel von den ersten Seiten (Deckblatt/Inhalt werden übersprungen)
+  let s1 = { titel: '', untertitel: '', seite: 0, text: '' };
+  try { s1 = (await analysiereErsteSeiten(pdf, lauf)) || s1; } catch (e) { console.warn(e); }
   if (veraltet(lauf)) return;
-  let titel = s1.titel;
-  if (!titel) {
-    try {
-      const meta = await pdf.getMetadata();
-      titel = (meta && meta.info && meta.info.Title || '').trim();
-    } catch (e) {}
-  }
-  if (!titel) titel = zustand.dateiname.replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ').trim();
 
   // Text der ersten 8 Seiten
   let roh = s1.text + '\n';
@@ -745,13 +819,30 @@ async function analysieren(lauf) {
   }
   const text = saeubern(roh);
 
+  // Titel: Artikelliste → Überschrift im PDF → Metadaten → Dateiname
+  let titel = '', untertitel = '';
+  const ausListe = artikelZumPdf(zustand.quelleUrl, zustand.dateiname, text);
+  if (ausListe) {
+    ({ titel, untertitel } = teileListenTitel(ausListe.titel));
+    if (!untertitel && normal(s1.titel) === normal(titel)) untertitel = s1.untertitel;
+  }
+  else if (s1.titel) ({ titel, untertitel } = s1);
+  if (!titel) {
+    try {
+      const meta = await pdf.getMetadata();
+      const t = (meta && meta.info && meta.info.Title || '').trim();
+      if (!istGenerischerMetaTitel(t, zustand.dateiname)) titel = t;
+    } catch (e) {}
+  }
+  if (!titel) titel = zustand.dateiname.replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ').trim();
+
   // Seiten mit Abbildungen
   const bildSeiten = await findeBildSeiten(pdf, lauf);
   if (veraltet(lauf)) return;
 
-  zustand.analyse = { titel, untertitel: s1.untertitel, text, bildSeiten };
+  zustand.analyse = { titel, untertitel, text, bildSeiten };
   const regel = regelZusammenfassung(text, titel);
-  setzeFelder({ titel, untertitel: s1.untertitel, zusammenfassung: regel.zusammenfassung, kernpunkte: regel.kernpunkte, zitat: '' });
+  setzeFelder({ titel, untertitel, zusammenfassung: regel.zusammenfassung, kernpunkte: regel.kernpunkte, zitat: '' });
 
   if (text.length < 80) {
     zeigeMeldung('Das PDF enthält kaum Text (vielleicht gescannt). Titel und Zusammenfassung bitte von Hand eintragen.', 'fehler', el.analyseStatus);
