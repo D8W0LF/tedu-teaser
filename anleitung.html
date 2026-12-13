@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14213d">
+<title>Anleitung · Tedu-Teaser</title>
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --blau: #14213d; --akzent: #ff6b4a; --hell: #f4f1ea; --text: #1d2433; --grau: #6b7280; --rand: #d9d4c7; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--hell); color: var(--text); line-height: 1.55;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  header { background: var(--blau); color: #fff; padding: calc(16px + env(safe-area-inset-top)) 20px 18px; }
+  header h1 { font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 26px; margin: 0; }
+  header h1 span { color: var(--akzent); }
+  header p { margin: 4px 0 0; opacity: .8; font-size: 14px; }
+  header a { color: #fff; }
+  main { max-width: 680px; margin: 0 auto; padding: 16px; }
+  section { background: #fff; border-radius: 14px; padding: 18px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(20,33,61,.08); }
+  h2 { font-family: Archivo, Inter, sans-serif; font-size: 18px; margin: 0 0 10px; color: var(--blau); }
+  h3 { font-size: 15px; margin: 14px 0 4px; color: var(--blau); }
+  p, li { font-size: 15px; }
+  p { margin: 0 0 8px; }
+  ul, ol { margin: 0 0 8px; padding-left: 22px; }
+  li { margin-bottom: 4px; }
+  .tipp { background: var(--hell); border: 1px solid var(--rand); border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-top: 10px; }
+  .zurueck {
+    display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 10px;
+    background: var(--akzent); color: #fff; font-weight: 600; text-decoration: none; margin-bottom: 16px;
+  }
+  a { color: var(--blau); }
+  nav ol { columns: 2; column-gap: 20px; }
+  @media (max-width: 420px) { nav ol { columns: 1; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tedu<span>-</span>Teaser · Anleitung</h1>
+  <p>Alles Wichtige in fünf Minuten. <a href="./">Zurück zur App</a></p>
+</header>
+
+<main>
+  <section>
+    <h2>Worum geht's?</h2>
+    <p>Teilt man einen Tedu-Artikel (PDF) in WhatsApp, sieht man nur einen nackten Link. Tedu-Teaser macht daraus
+      ansprechende Bilder („Karten“) mit Titel, Zusammenfassung und Link – fertig zum Teilen, vor allem für den
+      <b>WhatsApp-Status</b>.</p>
+    <nav>
+      <ol>
+        <li><a href="#laden">PDF laden</a></li>
+        <li><a href="#inhalt">Inhalt prüfen</a></li>
+        <li><a href="#ki">Mit oder ohne KI</a></li>
+        <li><a href="#karten">Kartenformat</a></li>
+        <li><a href="#teilen">In den Status teilen</a></li>
+        <li><a href="#app">Als App installieren</a></li>
+        <li><a href="#grenzen">iPhone, Android, Grenzen</a></li>
+      </ol>
+    </nav>
+  </section>
+
+  <section id="laden">
+    <h2>1. PDF laden</h2>
+    <p>Drei Wege, je nachdem was du gerade hast:</p>
+    <ul>
+      <li><b>Artikel aus der Liste:</b> Oben im Suchfeld Titel, Autor oder Ausgabe eintippen und den Artikel antippen.
+        Die Liste wird täglich automatisch aktualisiert.</li>
+      <li><b>Link einfügen:</b> Den Link zum PDF ins Feld „Link zum PDF“ einfügen und „PDF laden“ tippen.</li>
+      <li><b>Datei auswählen:</b> Ein PDF, das schon auf dem Handy liegt, über „PDF-Datei auswählen“ öffnen.</li>
+    </ul>
+    <div class="tipp"><b>Laden klappt nicht?</b> Manche Webseiten erlauben das direkte Laden nicht. Die App zeigt dann
+      zwei Knöpfe: erst „PDF herunterladen“, dann „Gespeicherte PDF auswählen“. Der Link wird dabei automatisch
+      übernommen.</div>
+  </section>
+
+  <section id="inhalt">
+    <h2>2. Inhalt prüfen</h2>
+    <p>Die App liest Titel und Text aus dem PDF und schlägt eine Zusammenfassung und Kernpunkte vor. Alles lässt sich
+      direkt in den Feldern ändern. Danach <b>„Karten aktualisieren“</b> tippen, damit die Bilder neu erstellt werden.</p>
+  </section>
+
+  <section id="ki">
+    <h2>3. Zusammenfassung: ohne oder mit KI</h2>
+    <h3>Ohne KI (Standard, kostenlos)</h3>
+    <p>Die App sucht im PDF nach Abschnitten wie „Zusammenfassung“ oder „Einleitung“ und nimmt die ersten Sätze.
+      Das funktioniert ohne Anmeldung, ist aber manchmal holprig – kurz drüberlesen lohnt sich.</p>
+    <h3>Mit KI (optional, eigener Schlüssel)</h3>
+    <ol>
+      <li>Bei <a href="https://console.anthropic.com/" target="_blank" rel="noopener">console.anthropic.com</a>
+        ein Konto anlegen, Guthaben aufladen und unter „API Keys“ einen Schlüssel erstellen (beginnt mit <code>sk-ant-</code>).</li>
+      <li>In der App ganz unten <b>„Einstellungen“</b> öffnen und den Schlüssel einfügen.</li>
+      <li>Fertig: Ab jetzt fasst die KI jedes geladene PDF automatisch zusammen. Mit <b>„Mit KI zusammenfassen“</b> lässt sie sich erneut starten.</li>
+    </ol>
+    <p>Genutzt wird das schnelle, günstige Modell <b>Claude Haiku 5.5</b>. Die KI schreibt Titel, Untertitel,
+      Zusammenfassung und Kernpunkte und liefert zusätzlich eine <b>Zitat-Karte</b>.</p>
+    <div class="tipp"><b>Datenschutz &amp; Kosten:</b> Der Schlüssel bleibt nur auf deinem Gerät und wird direkt an
+      Anthropic geschickt – nicht an uns oder GitHub. Jeder Aufruf kostet einen kleinen Betrag über dein
+      Anthropic-Konto. Den Schlüssel nicht an andere weitergeben.</div>
+  </section>
+
+  <section id="karten">
+    <h2>4. Kartenformat wählen</h2>
+    <ul>
+      <li><b>Status (9:16) – Standard.</b> Hochformat für den WhatsApp-Status. Auf jeder Karte stehen der Link und ein
+        <b>QR-Code</b>, weil WhatsApp im Status den Begleittext meist weglässt und Links dort oft nicht anklickbar sind.
+        Wer den Status sieht, kann den QR-Code mit einem zweiten Gerät scannen oder den Link abtippen.</li>
+      <li><b>Chat (4:5).</b> Für den Versand an einzelne Kontakte oder Gruppen. Der Link kommt dort als Text unter das Bild.</li>
+    </ul>
+    <p>Mögliche Karten: <b>Titelbild</b>, <b>Überblick</b>, <b>Das Wichtigste</b>, <b>Zitat</b> (nur mit KI) und Seiten
+      mit Abbildungen. Tippe die Karten an, die mit sollen – Titelbild und Überblick sind schon ausgewählt.</p>
+  </section>
+
+  <section id="teilen">
+    <h2>5. In den WhatsApp-Status teilen</h2>
+    <ol>
+      <li>Unten bei „Teilen“ auf <b>„Auswahl teilen“</b> tippen.</li>
+      <li>Im Teilen-Menü <b>WhatsApp</b> wählen.</li>
+      <li>Ganz oben <b>„Mein Status“</b> antippen und senden.</li>
+    </ol>
+    <p>Jedes Bild wird ein eigener Status-Beitrag. Für den Chat statt „Mein Status“ einfach einen Kontakt wählen.</p>
+    <p>Weitere Knöpfe: <b>„Nur Link teilen“</b> schickt nur Titel und Link, <b>„Text kopieren“</b> legt den
+      Begleittext in die Zwischenablage, falls WhatsApp ihn nicht übernimmt.</p>
+  </section>
+
+  <section id="app">
+    <h2>6. Als App installieren</h2>
+    <ul>
+      <li><b>Android (Chrome):</b> Menü ⋮ → „Zum Startbildschirm hinzufügen“ bzw. „App installieren“.
+        Danach taucht Tedu-Teaser im <b>Teilen-Menü</b> auf: Ein PDF oder einen Link aus einer anderen App
+        „teilen → Tedu-Teaser“, und die App lädt ihn sofort.</li>
+      <li><b>iPhone (Safari):</b> Teilen-Symbol □↑ → „Zum Home-Bildschirm“. Die App startet dann wie eine normale App.</li>
+    </ul>
+  </section>
+
+  <section id="grenzen">
+    <h2>7. iPhone, Android und Grenzen</h2>
+    <ul>
+      <li><b>Teilen-Menü nur auf Android:</b> Auf dem iPhone erscheint Tedu-Teaser nicht im Teilen-Menü anderer Apps.
+        Dort den Link einfügen oder das PDF über „PDF-Datei auswählen“ öffnen (vorher in Safari: Teilen → „In Dateien sichern“).</li>
+      <li><b>iPhone und Begleittext:</b> WhatsApp auf dem iPhone übernimmt den Text zu Bildern nicht immer.
+        Dann „Text kopieren“ nutzen und den Text selbst einfügen.</li>
+      <li><b>Am Computer:</b> Dort gibt es oft kein Teilen-Menü für Bilder. Die App lädt die Bilder dann herunter
+        und öffnet WhatsApp Web mit dem Text.</li>
+      <li><b>Keine echte Linkvorschau:</b> Das kleine Vorschaukärtchen, das WhatsApp bei Webseiten zeigt, gibt es für
+        PDF-Links nicht. Deshalb die Bilder plus Link.</li>
+      <li><b>Gescannte PDFs:</b> Hat das PDF keinen echten Text (nur eingescannte Seiten), gibt es keine Zusammenfassung –
+        Titelbild und Abbildungsseiten klappen trotzdem.</li>
+    </ul>
+  </section>
+
+  <a class="zurueck" href="./">Zurück zur App</a>
+</main>
+</body>
+</html>
